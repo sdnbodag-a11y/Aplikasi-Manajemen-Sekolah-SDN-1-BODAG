@@ -80,9 +80,68 @@
         .print-only {
             display: none;
         }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+        .pin-dot-filled {
+            background-color: #fbbf24 !important;
+            border-color: #fbbf24 !important;
+            transform: scale(1.15);
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
+        }
     </style>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- ==================== LAYAR KUNCI PIN LOGIN ==================== -->
+    <div id="pinLockScreen" class="no-print fixed inset-0 z-[100] bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl text-white">
+            <div class="flex flex-col items-center text-center mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 text-3xl shadow-lg mb-4">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h1 class="text-xl font-bold tracking-tight">SDN 1 BODAG</h1>
+                <p class="text-xs text-slate-300 mt-1">Masukkan 6 Digit PIN untuk Masuk ke Aplikasi</p>
+            </div>
+
+            <!-- PIN Dots -->
+            <div id="pinDotsContainer" class="flex justify-center gap-3 mb-3">
+                <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-400/70 transition-all duration-150"></div>
+                <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-400/70 transition-all duration-150"></div>
+                <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-400/70 transition-all duration-150"></div>
+                <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-400/70 transition-all duration-150"></div>
+                <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-400/70 transition-all duration-150"></div>
+                <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-400/70 transition-all duration-150"></div>
+            </div>
+
+            <p id="pinErrorMsg" class="text-xs text-red-400 font-medium text-center h-5 mb-3"></p>
+
+            <!-- Numeric Keypad -->
+            <div class="grid grid-cols-3 gap-3 mb-4">
+                <button type="button" onclick="pressPinDigit('1')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition-all">1</button>
+                <button type="button" onclick="pressPinDigit('2')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition-all">2</button>
+                <button type="button" onclick="pressPinDigit('3')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition-all">3</button>
+                <button type="button" onclick="pressPinDigit('4')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition-all">4</button>
+                <button type="button" onclick="pressPinDigit('5')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition-all">5</button>
+                <button type="button" onclick="pressPinDigit('6')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition-all">6</button>
+                <button type="button" onclick="pressPinDigit('7')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition-all">7</button>
+                <button type="button" onclick="pressPinDigit('8')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition-all">8</button>
+                <button type="button" onclick="pressPinDigit('9')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition-all">9</button>
+                <button type="button" onclick="clearPinInput()" class="h-14 rounded-2xl bg-red-500/20 hover:bg-red-500/30 active:scale-95 text-xs font-semibold text-red-200 transition-all">Hapus</button>
+                <button type="button" onclick="pressPinDigit('0')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition-all">0</button>
+                <button type="button" onclick="backspacePinDigit()" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-lg transition-all" title="Backspace"><i class="fa-solid fa-delete-left"></i></button>
+            </div>
+
+            <p class="text-[11px] text-slate-400 text-center">PIN default: <span class="font-mono text-gold-400 font-semibold">123456</span> (dapat diubah setelah masuk)</p>
+        </div>
+    </div>
+
 
     <!-- Mobile Sidebar Overlay -->
     <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden backdrop-blur-sm transition-opacity"></div>
@@ -179,6 +238,16 @@
                 <i class="fa-solid fa-print"></i>
                 <span>Cetak / Ekspor Laporan</span>
             </button>
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="openChangePinModal()" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs font-semibold transition-colors">
+                    <i class="fa-solid fa-key"></i>
+                    <span>Ubah PIN</span>
+                </button>
+                <button onclick="lockApp()" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Kunci</span>
+                </button>
+            </div>
             <button onclick="confirmResetData()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-red-950/50 hover:bg-red-900/60 text-red-300 text-xs font-medium transition-colors">
                 <i class="fa-solid fa-rotate-left"></i>
                 <span>Reset Data Default</span>
@@ -884,6 +953,152 @@ function doPost(e) {
         const DRIVE_URL_KEY = 'sdn1_bodag_google_script_url';
         const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxKS7vb9q5yAK_OCslCHI9PcB2sZZFfVxVwh7FdhjBnt0x7KKqC0EEXNgwXlY5y3cLGsQ/exec';
 
+        // ==================== KEAMANAN PIN LOGIN ====================
+        const PIN_STORAGE_KEY = 'sdn1_bodag_app_pin';
+        const PIN_SESSION_KEY = 'sdn1_bodag_pin_unlocked';
+        const DEFAULT_PIN = '123456';
+        let currentPinInput = '';
+
+        function getSavedPin() {
+            return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN;
+        }
+
+        function updatePinDots() {
+            const dots = document.querySelectorAll('#pinDotsContainer .pin-dot');
+            dots.forEach((dot, idx) => {
+                if (idx < currentPinInput.length) {
+                    dot.classList.add('pin-dot-filled');
+                } else {
+                    dot.classList.remove('pin-dot-filled');
+                }
+            });
+        }
+
+        function pressPinDigit(digit) {
+            if (currentPinInput.length >= 6) return;
+            document.getElementById('pinErrorMsg').textContent = '';
+            currentPinInput += digit;
+            updatePinDots();
+            if (currentPinInput.length === 6) {
+                setTimeout(verifyPin, 120);
+            }
+        }
+
+        function backspacePinDigit() {
+            if (currentPinInput.length === 0) return;
+            currentPinInput = currentPinInput.slice(0, -1);
+            document.getElementById('pinErrorMsg').textContent = '';
+            updatePinDots();
+        }
+
+        function clearPinInput() {
+            currentPinInput = '';
+            document.getElementById('pinErrorMsg').textContent = '';
+            updatePinDots();
+        }
+
+        function verifyPin() {
+            const savedPin = getSavedPin();
+            if (currentPinInput === savedPin) {
+                sessionStorage.setItem(PIN_SESSION_KEY, 'true');
+                document.getElementById('pinLockScreen').classList.add('hidden');
+                currentPinInput = '';
+                updatePinDots();
+                document.getElementById('pinErrorMsg').textContent = '';
+                showToast('Selamat datang di Aplikasi SDN 1 BODAG');
+            } else {
+                const container = document.getElementById('pinDotsContainer');
+                container.classList.add('animate-shake');
+                document.getElementById('pinErrorMsg').textContent = 'PIN salah! Silakan coba lagi.';
+                setTimeout(() => {
+                    container.classList.remove('animate-shake');
+                    currentPinInput = '';
+                    updatePinDots();
+                }, 400);
+            }
+        }
+
+        function lockApp() {
+            sessionStorage.removeItem(PIN_SESSION_KEY);
+            currentPinInput = '';
+            updatePinDots();
+            document.getElementById('pinErrorMsg').textContent = '';
+            document.getElementById('pinLockScreen').classList.remove('hidden');
+            showToast('Aplikasi berhasil dikunci');
+        }
+
+        function openChangePinModal() {
+            document.getElementById('modalContent').innerHTML = `
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-navy-900 flex items-center gap-2"><i class="fa-solid fa-key text-amber-500"></i> Ubah PIN Login</h3>
+                        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+                    </div>
+                    <form onsubmit="saveNewPin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">PIN Lama (6 Digit)</label>
+                            <input type="password" id="oldPinInput" maxlength="6" inputmode="numeric" pattern="\d{6}" required placeholder="Masukkan PIN lama" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl font-mono tracking-widest focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">PIN Baru (6 Digit Angka)</label>
+                            <input type="password" id="newPinInput" maxlength="6" inputmode="numeric" pattern="\d{6}" required placeholder="Masukkan 6 digit PIN baru" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl font-mono tracking-widest focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Konfirmasi PIN Baru</label>
+                            <input type="password" id="confirmPinInput" maxlength="6" inputmode="numeric" pattern="\d{6}" required placeholder="Ulangi PIN baru" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl font-mono tracking-widest focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div class="flex justify-end gap-2 pt-2">
+                            <button type="button" onclick="closeModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl">Batal</button>
+                            <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl">Simpan PIN</button>
+                        </div>
+                    </form>
+                </div>`;
+            document.getElementById('modalBackdrop').classList.remove('hidden');
+        }
+
+        function saveNewPin(e) {
+            e.preventDefault();
+            const oldPin = document.getElementById('oldPinInput').value.trim();
+            const newPin = document.getElementById('newPinInput').value.trim();
+            const confirmPin = document.getElementById('confirmPinInput').value.trim();
+
+            if (oldPin !== getSavedPin()) {
+                showToast('PIN lama tidak sesuai!', 'error');
+                return;
+            }
+            if (!/^\d{6}$/.test(newPin)) {
+                showToast('PIN baru harus terdiri dari 6 digit angka!', 'error');
+                return;
+            }
+            if (newPin !== confirmPin) {
+                showToast('Konfirmasi PIN baru tidak cocok!', 'error');
+                return;
+            }
+            localStorage.setItem(PIN_STORAGE_KEY, newPin);
+            closeModal();
+            showToast('PIN Login berhasil diperbarui!');
+        }
+
+        function initPinLock() {
+            const lockScreen = document.getElementById('pinLockScreen');
+            if (sessionStorage.getItem(PIN_SESSION_KEY) === 'true') {
+                lockScreen.classList.add('hidden');
+            } else {
+                lockScreen.classList.remove('hidden');
+            }
+            document.addEventListener('keydown', (e) => {
+                if (lockScreen.classList.contains('hidden')) return;
+                if (e.key >= '0' && e.key <= '9') {
+                    pressPinDigit(e.key);
+                } else if (e.key === 'Backspace') {
+                    backspacePinDigit();
+                } else if (e.key === 'Escape') {
+                    clearPinInput();
+                }
+            });
+        }
+
+
         // Daftar 13 Komponen Instrumen Supervisi Administrasi Guru
         const ADMIN_INSTRUMEN_ITEMS = [
             { group: '1', groupTitle: 'ADMINISTRASI KELAS', key: 'adm_a', label: 'a. Buku Jurnal Kelas' },
@@ -1087,6 +1302,7 @@ function doPost(e) {
         }
 
         window.onload = async function() {
+            initPinLock();
             const today = new Date();
             const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
             document.getElementById('absensiDate').value = todayStr;
