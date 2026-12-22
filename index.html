@@ -38,57 +38,26 @@
             font-family: 'Inter', sans-serif;
             background-color: #f8fafc;
         }
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         @media print {
-            .no-print {
-                display: none !important;
-            }
-            .print-only {
-                display: block !important;
-            }
-            body {
-                background-color: #ffffff !important;
-            }
-            main {
-                margin-left: 0 !important;
-                padding: 0 !important;
-            }
-            .shadow-sm, .shadow-md, .shadow-lg {
-                box-shadow: none !important;
-                border: 1px solid #cbd5e1 !important;
-            }
-            table {
-                border-collapse: collapse !important;
-            }
-            .instrumen-print-table th, .instrumen-print-table td {
-                border: 1px solid #000 !important;
-            }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background-color: #ffffff !important; }
+            main { margin-left: 0 !important; padding: 0 !important; }
+            .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+            table { border-collapse: collapse !important; }
+            .instrumen-print-table th, .instrumen-print-table td { border: 1px solid #000 !important; }
         }
-        .print-only {
-            display: none;
-        }
-
+        .print-only { display: none; }
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             20%, 60% { transform: translateX(-8px); }
             40%, 80% { transform: translateX(8px); }
         }
-        .animate-shake {
-            animation: shake 0.35s ease-in-out;
-        }
+        .animate-shake { animation: shake 0.35s ease-in-out; }
         .pin-dot-filled {
             background-color: #fbbf24 !important;
             border-color: #fbbf24 !important;
@@ -110,7 +79,6 @@
                 <p class="text-xs text-slate-300 mt-1">Masukkan 6 Digit PIN untuk Masuk ke Aplikasi</p>
             </div>
 
-            <!-- PIN Dots -->
             <div id="pinDotsContainer" class="flex justify-center gap-3 mb-3">
                 <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-400/70 transition-all duration-150"></div>
                 <div class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-400/70 transition-all duration-150"></div>
@@ -122,7 +90,6 @@
 
             <p id="pinErrorMsg" class="text-xs text-red-400 font-medium text-center h-5 mb-3"></p>
 
-            <!-- Numeric Keypad -->
             <div class="grid grid-cols-3 gap-3 mb-4">
                 <button type="button" onclick="pressPinDigit('1')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition-all">1</button>
                 <button type="button" onclick="pressPinDigit('2')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition-all">2</button>
@@ -139,23 +106,22 @@
             </div>
 
             <p class="w-full text-center whitespace-nowrap text-xs sm:text-sm text-amber-400 font-bold italic mt-5 tracking-wide">
-    Kuwat ragane, Slamet lakune, Berkah rejekine
-</p>
+                Kuwat ragane, Slamet lakune, Berkah rejekine
+            </p>
         </div>
     </div>
-
 
     <!-- Mobile Sidebar Overlay -->
     <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden backdrop-blur-sm transition-opacity"></div>
 
     <!-- Sidebar Navigation -->
     <aside id="sidebar" class="no-print fixed top-0 left-0 z-40 h-screen w-72 bg-navy-900 text-white transition-transform duration-300 -translate-x-full lg:translate-x-0 flex flex-col shadow-2xl">
-        <!-- Brand Header -->
         <div class="p-5 border-b border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
-    <img src="logo sekolah png.png" alt="Logo SDN 1 BODAG" class="w-full h-full object-contain drop-shadow">
-</div>                <div>
+                    <img src="logo sekolah png.png" alt="Logo SDN 1 BODAG" class="w-full h-full object-contain drop-shadow">
+                </div>
+                <div>
                     <h1 class="font-bold text-base leading-tight tracking-tight text-white">SDN 1 BODAG</h1>
                     <p class="text-[11px] text-slate-400 leading-tight mt-0.5">Kec. Ngadirojo - Pacitan</p>
                 </div>
@@ -165,7 +131,6 @@
             </button>
         </div>
 
-        <!-- Navigation Menu -->
         <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
             <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Menu Utama</p>
             
@@ -176,7 +141,7 @@
 
             <button onclick="switchTab('guru')" id="nav-guru" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
                 <i class="fa-solid fa-chalkboard-user w-5 text-center"></i>
-                <span>1. Data Guru (11)</span>
+                <span>1. Data Guru (<span id="sidebar-guru-count">0</span>)</span>
             </button>
 
             <button onclick="switchTab('absensi')" id="nav-absensi" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
@@ -229,7 +194,6 @@
             </button>
         </nav>
 
-        <!-- Sidebar Footer -->
         <div class="p-4 border-t border-slate-800 space-y-2">
             <button onclick="syncFromGoogleDrive(true)" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition-colors">
                 <i id="sidebarSyncIcon" class="fa-solid fa-arrows-rotate"></i>
@@ -258,7 +222,6 @@
 
     <!-- Main Content Wrapper -->
     <div class="lg:ml-72 min-h-screen flex flex-col">
-        <!-- Top Header -->
         <header class="no-print sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
             <div class="flex items-center gap-3 min-w-0">
                 <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
@@ -273,7 +236,7 @@
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <button onclick="switchTab('pengaturan-drive')" id="driveStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition-colors" title="Klik untuk mengatur URL Google Apps Script">
                     <i class="fa-brands fa-google-drive"></i>
-                    <span id="driveStatusText">Drive: Belum Diatur</span>
+                    <span id="driveStatusText">Drive: Menghubungkan...</span>
                 </button>
 
                 <button onclick="syncFromGoogleDrive(true)" class="p-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition-colors" title="Muat Ulang Data dari Google Drive">
@@ -291,7 +254,6 @@
             </div>
         </header>
 
-        <!-- Print Header (Only visible when printing) -->
         <div class="print-only mb-4 border-b-2 border-slate-800 pb-3 text-center">
             <h1 class="text-lg font-bold uppercase">Pemerintah Kabupaten Pacitan - Dinas Pendidikan</h1>
             <h2 class="text-base font-bold text-navy-900">SDN 1 BODAG</h2>
@@ -299,7 +261,6 @@
             <p class="text-[10px] text-slate-500 mt-1" id="printTimestamp"></p>
         </div>
 
-        <!-- Main Content Area -->
         <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
             
             <!-- ==================== TAB: DASHBOARD ==================== -->
@@ -308,23 +269,21 @@
                     <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                         <div class="max-w-2xl">
                             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-semibold border border-gold-400/30 mb-3">
-                                <i class="fa-solid fa-school"></i> Sistem Informasi Manajemen Sekolah
+                                <i class="fa-solid fa-school"></i> Sistem Informasi Manajemen Sekolah (Cloud Google Drive)
                             </span>
                             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Selamat Datang di Portal SDN 1 BODAG</h2>
                             <p class="text-slate-300 text-sm leading-relaxed">
-                                Kelola data guru, absensi harian, jadwal pelajaran, supervisi kelas beserta bukti dokumen & foto, penilaian e-Kinerja, daftar izin, instrumen supervisi administrasi guru, serta agenda kegiatan secara terpadu dengan sinkronisasi Google Drive.
+                                Seluruh data guru, absensi, jadwal, supervisi beserta foto & dokumen, e-Kinerja, izin, administrasi, dan agenda tersimpan langsung di Google Drive sehingga tidak memenuhi memori browser/HP.
                             </p>
                         </div>
                         <div class="flex items-center gap-4 shrink-0 self-center sm:self-auto">
-          
-                            <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 mr-8">
+                            <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 mr-4">
                                 <img src="logo sekolah png.png" alt="Logo SDN 1 BODAG" class="w-full h-full object-contain drop-shadow-xl">
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Summary Stats Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
                         <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0">
@@ -332,7 +291,7 @@
                         </div>
                         <div>
                             <p class="text-xs font-medium text-slate-500">Total Guru & Tendik</p>
-                            <h3 id="stat-total-guru" class="text-2xl font-bold text-slate-800">11</h3>
+                            <h3 id="stat-total-guru" class="text-2xl font-bold text-slate-800">0</h3>
                         </div>
                     </div>
 
@@ -342,7 +301,7 @@
                         </div>
                         <div>
                             <p class="text-xs font-medium text-slate-500">Hadir Hari Ini</p>
-                            <h3 id="stat-hadir-hari-ini" class="text-2xl font-bold text-slate-800">0 / 11</h3>
+                            <h3 id="stat-hadir-hari-ini" class="text-2xl font-bold text-slate-800">0 / 0</h3>
                         </div>
                     </div>
 
@@ -367,7 +326,6 @@
                     </div>
                 </div>
 
-                <!-- Dashboard Quick Overview Panels -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                         <div class="flex items-center justify-between mb-4">
@@ -396,7 +354,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <div>
                         <h3 class="text-lg font-bold text-navy-900">Data Guru & Tenaga Kependidikan</h3>
-                        <p class="text-xs text-slate-500">Daftar lengkap 11 personil SDN 1 BODAG</p>
+                        <p class="text-xs text-slate-500">Daftar lengkap <span id="tab-guru-count">0</span> personil SDN 1 BODAG</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
                         <div class="relative flex-1 sm:w-64">
@@ -430,11 +388,10 @@
 
             <!-- ==================== TAB 2: DAFTAR HADIR GURU ==================== -->
             <section id="tab-absensi" class="tab-content hidden space-y-6">
-                <!-- Header & Sub-Tab Switcher -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <div>
                         <h3 class="text-lg font-bold text-navy-900">Daftar Hadir Guru</h3>
-                        <p class="text-xs text-slate-500">Catat jam kedatangan, jam kepulangan, foto selfie, dan lihat rekap 1 bulan</p>
+                        <p class="text-xs text-slate-500">Catat jam kedatangan, jam kepulangan, foto selfie (langsung ke Drive), dan lihat rekap 1 bulan</p>
                     </div>
                     <div class="no-print flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
                         <button onclick="switchAbsensiView('harian')" id="btnAbsensiHarian" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-blue-600 shadow-sm transition-all">
@@ -446,7 +403,6 @@
                     </div>
                 </div>
 
-                <!-- PANEL 1: ABSENSI HARIAN -->
                 <div id="absensiViewHarian" class="space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
                         <div class="flex items-center gap-2">
@@ -484,7 +440,6 @@
                     </div>
                 </div>
 
-                <!-- PANEL 2: REKAP 1 BULAN -->
                 <div id="absensiViewBulanan" class="hidden space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
                         <div class="flex items-center gap-2">
@@ -583,12 +538,12 @@
                 </div>
             </section>
 
-            <!-- ==================== TAB 4: JADWAL SUPERVISI & UPLOAD DOKUMEN/FOTO ==================== -->
+            <!-- ==================== TAB 4: SUPERVISI ==================== -->
             <section id="tab-supervisi" class="tab-content hidden space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <div>
                         <h3 class="text-lg font-bold text-navy-900">Jadwal Supervisi Kelas & Bukti (Dokumen & Foto)</h3>
-                        <p class="text-xs text-slate-500">Unggah <strong>Dokumen</strong> (PDF/Word/Excel) dan <strong>Foto</strong> dokumentasi supervisi secara terpisah</p>
+                        <p class="text-xs text-slate-500">Unggah <strong>Dokumen</strong> (PDF/Word/Excel) dan <strong>Foto</strong> dokumentasi supervisi langsung ke Google Drive</p>
                     </div>
                     <button onclick="openSupervisiModal()" class="no-print px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors flex items-center gap-2">
                         <i class="fa-solid fa-plus"></i> Tambah Jadwal Supervisi
@@ -617,7 +572,7 @@
                 </div>
             </section>
 
-            <!-- ==================== TAB 5: NILAI E-KINERJA ==================== -->
+            <!-- ==================== TAB 5: E-KINERJA ==================== -->
             <section id="tab-ekinerja" class="tab-content hidden space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <div>
@@ -650,7 +605,7 @@
                 </div>
             </section>
 
-            <!-- ==================== TAB 6: DAFTAR IZIN GURU ==================== -->
+            <!-- ==================== TAB 6: IZIN GURU ==================== -->
             <section id="tab-izin" class="tab-content hidden space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <div>
@@ -688,9 +643,8 @@
                 </div>
             </section>
 
-            <!-- ==================== TAB 7: INSTRUMEN SUPERVISI ADMINISTRASI GURU ==================== -->
+            <!-- ==================== TAB 7: ADMINISTRASI GURU ==================== -->
             <section id="tab-administrasi" class="tab-content hidden space-y-6">
-                <!-- Action Header -->
                 <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <div>
                         <h3 class="text-lg font-bold text-navy-900">Instrumen Supervisi Administrasi Guru</h3>
@@ -709,13 +663,11 @@
                     </div>
                 </div>
 
-                <!-- Formulir Instrumen Resmi -->
                 <div id="instrumenFormCard" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
                     <div class="text-center border-b-2 border-slate-800 pb-3">
                         <h2 class="text-base sm:text-lg font-bold uppercase tracking-wide text-slate-900">INSTRUMEN SUPERVISI ADMINISTRASI GURU</h2>
                     </div>
 
-                    <!-- Identitas Guru & Tanggal -->
                     <div class="space-y-3 text-sm max-w-xl">
                         <div class="flex items-center gap-2">
                             <label for="admWaliNama" class="font-semibold w-36 shrink-0 text-slate-700">Nama Guru</label>
@@ -729,7 +681,6 @@
                         </div>
                     </div>
 
-                    <!-- Tabel Ceklis Komponen -->
                     <div class="overflow-x-auto">
                         <table class="instrumen-print-table w-full text-left border-collapse border border-slate-300 text-xs sm:text-sm">
                             <thead>
@@ -748,7 +699,6 @@
                         </table>
                     </div>
 
-                    <!-- Ringkasan Nilai Akhir -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                         <div class="border border-slate-300 rounded-xl p-4 bg-slate-50/70 space-y-2">
                             <div class="flex items-center gap-3 pt-1">
@@ -779,14 +729,12 @@
                         </div>
                     </div>
 
-                    <!-- Catatan Pembinaan -->
                     <div class="space-y-1.5">
                         <label for="admCatatan" class="block text-sm font-bold text-slate-800">Catatan Pembinaan / Rekomendasi:</label>
                         <textarea id="admCatatan" rows="3" placeholder="Tuliskan catatan pembinaan atau rekomendasi..." class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
                     </div>
                 </div>
 
-                <!-- Riwayat Hasil Supervisi Administrasi -->
                 <div class="no-print bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                     <div class="p-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
                         <h4 class="font-bold text-sm text-navy-900">Riwayat Hasil Supervisi Administrasi Tersimpan</h4>
@@ -811,7 +759,7 @@
                 </div>
             </section>
 
-            <!-- ==================== TAB 8: AGENDA KEGIATAN KEPSEK & GURU ==================== -->
+            <!-- ==================== TAB 8: AGENDA KEPSEK & GURU ==================== -->
             <section id="tab-agenda-guru" class="tab-content hidden space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <div>
@@ -843,7 +791,7 @@
                 </div>
             </section>
 
-            <!-- ==================== TAB 9: AGENDA KEGIATAN SISWA ==================== -->
+            <!-- ==================== TAB 9: AGENDA SISWA ==================== -->
             <section id="tab-agenda-siswa" class="tab-content hidden space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <div>
@@ -885,7 +833,7 @@
                         </div>
                         <div>
                             <h3 class="text-lg font-bold text-navy-900">Pengaturan Penyimpanan Google Drive (Apps Script)</h3>
-                            <p class="text-xs text-slate-500 mt-0.5">Hubungkan aplikasi ini ke Google Drive sekolah agar semua guru SDN 1 BODAG dapat menyimpan dan membaca data yang sama.</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Aplikasi berjalan 100% di Google Drive. Memori browser (`localStorage`) hanya menyimpan URL skrip dan PIN login agar tidak pernah penuh.</p>
                         </div>
                     </div>
 
@@ -901,39 +849,17 @@
                             <button type="button" onclick="syncFromGoogleDrive(true)" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors flex items-center gap-2">
                                 <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Data dari Drive
                             </button>
-                            <button type="button" onclick="pushToGoogleDrive()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition-colors flex items-center gap-2">
-                                <i class="fa-solid fa-cloud-arrow-up"></i> Kirim Data Lokal ke Drive
+                            <button type="button" onclick="pushToGoogleDrive(true)" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition-colors flex items-center gap-2">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Simpan Paksa ke Drive
                             </button>
                         </div>
                     </form>
 
                     <div class="border-t border-slate-200 pt-4 space-y-2">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Kode Google Apps Script (Salin ke script.google.com)</h4>
-                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs overflow-x-auto leading-relaxed"><code>const FILE_NAME = 'database_sdn1_bodag.json';
-
-function getOrCreateFile() {
-  const files = DriveApp.getFilesByName(FILE_NAME);
-  if (files.hasNext()) return files.next();
-  return DriveApp.createFile(FILE_NAME, '{}', MimeType.PLAIN_TEXT);
-}
-
-function doGet(e) {
-  const file = getOrCreateFile();
-  return ContentService.createTextOutput(file.getBlob().getDataAsString())
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function doPost(e) {
-  try {
-    const file = getOrCreateFile();
-    file.setContent(e.postData.contents);
-    return ContentService.createTextOutput(JSON.stringify({ status: 'success' }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-}</code></pre>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Status Penyimpanan</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Seluruh data JSON aplikasi, foto selfie daftar hadir (<strong>Bukti Foto daftar hadir</strong>), foto dokumentasi supervisi (<strong>Bukti Foto Supervisi</strong>), dan dokumen PDF/Word/Excel supervisi (<strong>Bukti Dokumen supervisi</strong>) langsung dikirim ke Google Drive.
+                        </p>
                     </div>
                 </div>
             </section>
@@ -955,9 +881,12 @@ function doPost(e) {
 
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
-        const STORAGE_KEY = 'sdn1_bodag_data_v1';
+        const OLD_STORAGE_KEY = 'sdn1_bodag_data_v1';
         const DRIVE_URL_KEY = 'sdn1_bodag_google_script_url';
         const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxKS7vb9q5yAK_OCslCHI9PcB2sZZFfVxVwh7FdhjBnt0x7KKqC0EEXNgwXlY5y3cLGsQ/exec';
+
+        // Bersihkan sisa data besar lama di localStorage agar memori HP/browser langsung lega
+        try { localStorage.removeItem(OLD_STORAGE_KEY); } catch (e) {}
 
         // ==================== KEAMANAN PIN LOGIN ====================
         const PIN_STORAGE_KEY = 'sdn1_bodag_app_pin';
@@ -965,74 +894,50 @@ function doPost(e) {
         const DEFAULT_PIN = '121212';
         let currentPinInput = '';
 
-        function getSavedPin() {
-            return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN;
-        }
-
+        function getSavedPin() { return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN; }
         function updatePinDots() {
-            const dots = document.querySelectorAll('#pinDotsContainer .pin-dot');
-            dots.forEach((dot, idx) => {
-                if (idx < currentPinInput.length) {
-                    dot.classList.add('pin-dot-filled');
-                } else {
-                    dot.classList.remove('pin-dot-filled');
-                }
+            document.querySelectorAll('#pinDotsContainer .pin-dot').forEach((dot, idx) => {
+                dot.classList.toggle('pin-dot-filled', idx < currentPinInput.length);
             });
         }
-
         function pressPinDigit(digit) {
             if (currentPinInput.length >= 6) return;
             document.getElementById('pinErrorMsg').textContent = '';
             currentPinInput += digit;
             updatePinDots();
-            if (currentPinInput.length === 6) {
-                setTimeout(verifyPin, 120);
-            }
+            if (currentPinInput.length === 6) setTimeout(verifyPin, 120);
         }
-
         function backspacePinDigit() {
             if (currentPinInput.length === 0) return;
             currentPinInput = currentPinInput.slice(0, -1);
             document.getElementById('pinErrorMsg').textContent = '';
             updatePinDots();
         }
-
         function clearPinInput() {
             currentPinInput = '';
             document.getElementById('pinErrorMsg').textContent = '';
             updatePinDots();
         }
-
         function verifyPin() {
-            const savedPin = getSavedPin();
-            if (currentPinInput === savedPin) {
+            if (currentPinInput === getSavedPin()) {
                 sessionStorage.setItem(PIN_SESSION_KEY, 'true');
                 document.getElementById('pinLockScreen').classList.add('hidden');
-                currentPinInput = '';
-                updatePinDots();
-                document.getElementById('pinErrorMsg').textContent = '';
+                currentPinInput = ''; updatePinDots();
                 showToast('Selamat datang di Aplikasi SDN 1 BODAG');
             } else {
                 const container = document.getElementById('pinDotsContainer');
                 container.classList.add('animate-shake');
                 document.getElementById('pinErrorMsg').textContent = 'PIN salah! Silakan coba lagi.';
-                setTimeout(() => {
-                    container.classList.remove('animate-shake');
-                    currentPinInput = '';
-                    updatePinDots();
-                }, 400);
+                setTimeout(() => { container.classList.remove('animate-shake'); currentPinInput = ''; updatePinDots(); }, 400);
             }
         }
-
         function lockApp() {
             sessionStorage.removeItem(PIN_SESSION_KEY);
-            currentPinInput = '';
-            updatePinDots();
+            currentPinInput = ''; updatePinDots();
             document.getElementById('pinErrorMsg').textContent = '';
             document.getElementById('pinLockScreen').classList.remove('hidden');
             showToast('Aplikasi berhasil dikunci');
         }
-
         function openChangePinModal() {
             document.getElementById('modalContent').innerHTML = `
                 <div class="p-6">
@@ -1041,71 +946,40 @@ function doPost(e) {
                         <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
                     </div>
                     <form onsubmit="saveNewPin(event)" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">PIN Lama (6 Digit)</label>
-                            <input type="password" id="oldPinInput" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" required placeholder="Masukkan PIN lama" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl font-mono tracking-widest focus:ring-2 focus:ring-blue-500 outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">PIN Baru (6 Digit Angka)</label>
-                            <input type="password" id="newPinInput" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" required placeholder="Masukkan 6 digit PIN baru" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl font-mono tracking-widest focus:ring-2 focus:ring-blue-500 outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Konfirmasi PIN Baru</label>
-                            <input type="password" id="confirmPinInput" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" required placeholder="Ulangi PIN baru" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl font-mono tracking-widest focus:ring-2 focus:ring-blue-500 outline-none">
-                        </div>
+                        <div><label class="block text-xs font-semibold text-slate-600 mb-1">PIN Lama (6 Digit)</label><input type="password" id="oldPinInput" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" required class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl font-mono tracking-widest"></div>
+                        <div><label class="block text-xs font-semibold text-slate-600 mb-1">PIN Baru (6 Digit Angka)</label><input type="password" id="newPinInput" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" required class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl font-mono tracking-widest"></div>
+                        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Konfirmasi PIN Baru</label><input type="password" id="confirmPinInput" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" required class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl font-mono tracking-widest"></div>
                         <div class="flex justify-end gap-2 pt-2">
-                            <button type="button" onclick="closeModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl">Batal</button>
-                            <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl">Simpan PIN</button>
+                            <button type="button" onclick="closeModal()" class="px-4 py-2 bg-slate-100 text-slate-700 text-sm font-semibold rounded-xl">Batal</button>
+                            <button type="submit" class="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-xl">Simpan PIN</button>
                         </div>
                     </form>
                 </div>`;
             document.getElementById('modalBackdrop').classList.remove('hidden');
         }
-
         function saveNewPin(e) {
             e.preventDefault();
             const oldPin = document.getElementById('oldPinInput').value.trim();
             const newPin = document.getElementById('newPinInput').value.trim();
             const confirmPin = document.getElementById('confirmPinInput').value.trim();
-
-            if (oldPin !== getSavedPin()) {
-                showToast('PIN lama tidak sesuai!', 'error');
-                return;
-            }
-            if (!/^\d{6}$/.test(newPin)) {
-                showToast('PIN baru harus terdiri dari 6 digit angka!', 'error');
-                return;
-            }
-            if (newPin !== confirmPin) {
-                showToast('Konfirmasi PIN baru tidak cocok!', 'error');
-                return;
-            }
+            if (oldPin !== getSavedPin()) return showToast('PIN lama tidak sesuai!', 'error');
+            if (!/^\d{6}$/.test(newPin)) return showToast('PIN baru harus 6 digit angka!', 'error');
+            if (newPin !== confirmPin) return showToast('Konfirmasi PIN baru tidak cocok!', 'error');
             localStorage.setItem(PIN_STORAGE_KEY, newPin);
-            closeModal();
-            showToast('PIN Login berhasil diperbarui!');
+            closeModal(); showToast('PIN Login berhasil diperbarui!');
         }
-
         function initPinLock() {
             const lockScreen = document.getElementById('pinLockScreen');
-            if (sessionStorage.getItem(PIN_SESSION_KEY) === 'true') {
-                lockScreen.classList.add('hidden');
-            } else {
-                lockScreen.classList.remove('hidden');
-            }
+            if (sessionStorage.getItem(PIN_SESSION_KEY) === 'true') lockScreen.classList.add('hidden');
+            else lockScreen.classList.remove('hidden');
             document.addEventListener('keydown', (e) => {
                 if (lockScreen.classList.contains('hidden')) return;
-                if (e.key >= '0' && e.key <= '9') {
-                    pressPinDigit(e.key);
-                } else if (e.key === 'Backspace') {
-                    backspacePinDigit();
-                } else if (e.key === 'Escape') {
-                    clearPinInput();
-                }
+                if (e.key >= '0' && e.key <= '9') pressPinDigit(e.key);
+                else if (e.key === 'Backspace') backspacePinDigit();
+                else if (e.key === 'Escape') clearPinInput();
             });
         }
 
-
-        // Daftar 13 Komponen Instrumen Supervisi Administrasi Guru
         const ADMIN_INSTRUMEN_ITEMS = [
             { group: '1', groupTitle: 'ADMINISTRASI KELAS', key: 'adm_a', label: 'a. Buku Jurnal Kelas' },
             { group: '1', key: 'adm_b', label: 'b. Buku Kasus' },
@@ -1142,18 +1016,17 @@ function doPost(e) {
                 text.textContent = 'Drive: Menyinkronkan...';
                 return;
             }
-
             hIcon?.classList.remove('fa-spin');
             sIcon?.classList.remove('fa-spin');
 
             if (!url) {
-                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition-colors';
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
                 text.textContent = 'Drive: Belum Diatur';
             } else if (state === 'error') {
-                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition-colors';
-                text.textContent = 'Drive: Mode Offline';
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-red-50 text-red-700 border border-red-200';
+                text.textContent = 'Drive: Gagal Terhubung';
             } else {
-                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors';
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
                 text.textContent = 'Drive: Terhubung';
             }
         }
@@ -1189,44 +1062,18 @@ function doPost(e) {
                 { id: 2, kelas: 'Kelas 1', hari: 'Senin', jam: '08.10 - 09.20', mapel: 'Bahasa Indonesia', guru: 'SULASIH, S.Pd' },
                 { id: 3, kelas: 'Kelas 2', hari: 'Senin', jam: '07.30 - 09.00', mapel: 'Matematika', guru: 'LUCYINDRA PUSPA, S.Pd' }
             ],
-            supervisi: [
-                { id: 1, guru: 'SULASIH, S.Pd', kelas: 'Kelas 1', tanggal: '2026-12-02', supervisor: 'ANGGIT SULISTIYANTO, S.Pd', status: 'Selesai', dokumen: { name: 'Bukti_Supervisi_Kelas1.pdf', size: '1.2 MB' }, foto: null, catatan: 'Pembelajaran sangat interaktif, media ajar lengkap.' },
-                { id: 2, guru: 'LUCYINDRA PUSPA, S.Pd', kelas: 'Kelas 2', tanggal: '2026-12-08', supervisor: 'ANGGIT SULISTIYANTO, S.Pd', status: 'Terjadwal', dokumen: null, foto: null, catatan: 'Persiapan perangkat ajar.' }
-            ],
-            ekinerja: [
-                { id: 1, guru: 'ANGGIT SULISTIYANTO, S.Pd', periode: 'Semester Ganjil 2026', kriteria: 'Di Atas Ekspektasi', catatan: 'Kepemimpinan manajerial dan supervisi berjalan sangat baik.' },
-                { id: 2, guru: 'SULASIH, S.Pd', periode: 'Semester Ganjil 2026', kriteria: 'Di Atas Ekspektasi', catatan: 'Inovasi literasi kelas sangat menonjol.' },
-                { id: 3, guru: 'LUCYINDRA PUSPA, S.Pd', periode: 'Semester Ganjil 2026', kriteria: 'Sesuai Ekspektasi', catatan: 'Melaksanakan tugas pembelajaran sesuai target.' }
-            ],
-            izin: [
-                { id: 1, guru: 'Agus Setiawan, S.Pd.', tglMulai: '2026-12-03', tglSelesai: '2026-12-03', jenis: 'Dinas', keterangan: 'Mengikuti Rapat KKG Kecamatan Ngadirojo di Korwil.' }
-            ],
+            supervisi: [],
+            ekinerja: [],
+            izin: [],
             supervisiAdmin: [],
-            agendaGuru: [
-                { id: 1, tanggal: '2026-12-07', waktu: '08.00 - 11.00', kegiatan: 'Rapat Koordinasi Persiapan PAS Semester Ganjil', pj: 'Kepala Sekolah & Semua Guru', tempat: 'Ruang Guru SDN 1 BODAG', status: 'Terjadwal', keterangan: 'Membawa daftar nilai dan kisi-kisi soal.' }
-            ],
-            agendaSiswa: [
-                { id: 1, tanggal: '2026-12-06', waktu: '14.00 - 16.00', kegiatan: 'Latihan Rutin Pramuka Siaga & Penggalang', kelas: 'Kelas 3 - 6', tempat: 'Halaman SDN 1 BODAG', pembina: 'Dian Pratama, S.Or.', status: 'Terjadwal', keterangan: 'Memakai seragam Pramuka lengkap.' }
-            ]
+            agendaGuru: [],
+            agendaSiswa: []
         };
 
-        let appData = {};
+        // Data hanya disimpan di RAM browser dan Google Drive (TIDAK disimpan di localStorage)
+        let appData = JSON.parse(JSON.stringify(defaultData));
 
         async function loadData() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    appData = JSON.parse(saved);
-                    if (!appData.agendaGuru) appData.agendaGuru = [];
-                    if (!appData.agendaSiswa) appData.agendaSiswa = [];
-                    if (!appData.supervisiAdmin) appData.supervisiAdmin = [];
-                } else {
-                    appData = JSON.parse(JSON.stringify(defaultData));
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-                }
-            } catch (e) {
-                appData = JSON.parse(JSON.stringify(defaultData));
-            }
             await syncFromGoogleDrive(false);
         }
 
@@ -1244,7 +1091,8 @@ function doPost(e) {
                 if (cloudData && Array.isArray(cloudData.guru)) {
                     appData = { ...JSON.parse(JSON.stringify(defaultData)), ...cloudData };
                     if (!appData.supervisiAdmin) appData.supervisiAdmin = [];
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+                    if (!appData.agendaGuru) appData.agendaGuru = [];
+                    if (!appData.agendaSiswa) appData.agendaSiswa = [];
                     renderAll();
                     updateDriveStatusUI('connected');
                     if (notifyUser) showToast('Data terbaru berhasil dimuat dari Google Drive');
@@ -1255,7 +1103,7 @@ function doPost(e) {
                 }
             } catch (err) {
                 updateDriveStatusUI('error');
-                if (notifyUser) showToast('Gagal terhubung ke Google Drive. Memakai data lokal.', 'error');
+                if (notifyUser) showToast('Gagal terhubung ke Google Drive. Cek koneksi internet.', 'error');
             }
         }
 
@@ -1269,32 +1117,54 @@ function doPost(e) {
             try {
                 await fetch(url, {
                     method: 'POST',
-                    mode: 'no-cors',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(appData)
                 });
                 updateDriveStatusUI('connected');
-                if (notifyUser) showToast('Data berhasil dikirim ke Google Drive');
+                if (notifyUser) showToast('Data berhasil disimpan ke Google Drive');
             } catch (err) {
                 updateDriveStatusUI('error');
-                if (notifyUser) showToast('Gagal mengirim data ke Google Drive', 'error');
+                if (notifyUser) showToast('Gagal menyimpan ke Google Drive. Cek koneksi.', 'error');
             }
         }
 
+        // saveData langsung update tampilan + kirim ke Google Drive (tidak menulis ke localStorage)
         function saveData() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-                updateDashboardStats();
-                if (getGoogleScriptUrl()) pushToGoogleDrive(false);
-            } catch (e) {
-                showToast('Gagal menyimpan data', 'error');
+            updateDashboardStats();
+            if (getGoogleScriptUrl()) {
+                pushToGoogleDrive(false);
+            } else {
+                showToast('URL Google Drive belum diatur! Data belum tersimpan.', 'error');
             }
+        }
+
+        async function uploadFileToGoogleDrive(dataUrl, fileName, mimeType, category) {
+            const url = getGoogleScriptUrl();
+            if (!url) throw new Error('URL Google Drive belum diatur');
+
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    action: 'upload_file',
+                    category: category,
+                    fileName: fileName,
+                    mimeType: mimeType,
+                    dataUrl: dataUrl
+                })
+            });
+
+            const result = await response.json();
+            if (result.status !== 'success') {
+                throw new Error(result.message || 'Gagal mengunggah file ke Drive');
+            }
+            return result.url;
         }
 
         function confirmResetData() {
             openConfirmModal(
                 'Reset Data Default?',
-                'Semua perubahan akan dikembalikan ke data awal SDN 1 BODAG.',
+                'Semua data di Google Drive akan dikembalikan ke data awal.',
                 () => {
                     appData = JSON.parse(JSON.stringify(defaultData));
                     saveData();
@@ -1316,14 +1186,14 @@ function doPost(e) {
             document.getElementById('printTimestamp').textContent = 'Dicetak pada: ' + today.toLocaleString('id-ID');
 
             buildAdminInstrumenTable();
-            await loadData();
             renderAll();
+            await loadData();
         };
 
         function populateAdminGuruDropdown(selectedName = null) {
             const select = document.getElementById('admWaliNama');
             if (!select) return;
-            const currentVal = selectedName || select.value || 'SULASIH, S.Pd';
+            const currentVal = selectedName || select.value || appData.guru[0]?.nama || '';
             select.innerHTML = appData.guru.map(g => `<option value="${g.nama}" ${g.nama === currentVal ? 'selected' : ''}>${g.nama}</option>`).join('');
         }
 
@@ -1390,12 +1260,19 @@ function doPost(e) {
             document.getElementById('confirmActionBtn').onclick = () => { onConfirm(); closeModal(); };
         }
 
-        // ==================== DASHBOARD ====================
+        // ==================== DASHBOARD & JUMLAH GURU OTOMATIS ====================
         function updateDashboardStats() {
-            document.getElementById('stat-total-guru').textContent = appData.guru.length;
+            const totalGuru = appData.guru.length;
+            document.getElementById('stat-total-guru').textContent = totalGuru;
+            const sidebarCount = document.getElementById('sidebar-guru-count');
+            if (sidebarCount) sidebarCount.textContent = totalGuru;
+            const tabCount = document.getElementById('tab-guru-count');
+            if (tabCount) tabCount.textContent = totalGuru;
+
             const todayStr = document.getElementById('absensiDate').value || new Date().toISOString().split('T')[0];
             const hadirCount = Object.values(appData.absensi[todayStr] || {}).filter(a => a.status === 'Hadir').length;
-            document.getElementById('stat-hadir-hari-ini').textContent = `${hadirCount} / ${appData.guru.length}`;
+            document.getElementById('stat-hadir-hari-ini').textContent = `${hadirCount} / ${totalGuru}`;
+
             const supSelesai = appData.supervisi.filter(s => s.status === 'Selesai').length;
             document.getElementById('stat-supervisi').textContent = `${supSelesai} / ${appData.supervisi.length}`;
 
@@ -1441,64 +1318,43 @@ function doPost(e) {
             else { const newId = appData.guru.length ? Math.max(...appData.guru.map(x => x.id)) + 1 : 1; appData.guru.push({ id: newId, ...obj }); showToast('Guru ditambahkan'); }
             saveData(); renderGuru(); renderAbsensi(); populateAdminGuruDropdown(); closeModal();
         }
-        function deleteGuru(id) { openConfirmModal('Hapus Data Guru?', 'Data guru ini akan dihapus.', () => { appData.guru = appData.guru.filter(x => x.id !== id); saveData(); renderGuru(); renderAbsensi(); populateAdminGuruDropdown(); showToast('Data guru dihapus'); }); }
+        function deleteGuru(id) { openConfirmModal('Hapus Data Guru?', 'Data guru ini akan dihapus dari Google Drive.', () => { appData.guru = appData.guru.filter(x => x.id !== id); saveData(); renderGuru(); renderAbsensi(); populateAdminGuruDropdown(); showToast('Data guru dihapus'); }); }
 
-        // ==================== 2. DAFTAR HADIR GURU (DATANG, PULANG, SELFIE & REKAP BULANAN) ====================
+        // ==================== 2. DAFTAR HADIR GURU ====================
         function switchAbsensiView(view) {
             const vHarian = document.getElementById('absensiViewHarian');
             const vBulanan = document.getElementById('absensiViewBulanan');
             const btnH = document.getElementById('btnAbsensiHarian');
             const btnB = document.getElementById('btnAbsensiBulanan');
-
             if (view === 'harian') {
-                vHarian.classList.remove('hidden');
-                vBulanan.classList.add('hidden');
+                vHarian.classList.remove('hidden'); vBulanan.classList.add('hidden');
                 btnH.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-blue-600 shadow-sm transition-all';
                 btnB.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
                 renderAbsensi();
             } else {
-                vHarian.classList.add('hidden');
-                vBulanan.classList.remove('hidden');
+                vHarian.classList.add('hidden'); vBulanan.classList.remove('hidden');
                 btnB.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold bg-white text-blue-600 shadow-sm transition-all';
                 btnH.className = 'px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
                 const monthInput = document.getElementById('absensiMonth');
-                if (!monthInput.value) {
-                    const curDate = document.getElementById('absensiDate').value || new Date().toISOString().split('T')[0];
-                    monthInput.value = curDate.slice(0, 7);
-                }
+                if (!monthInput.value) monthInput.value = (document.getElementById('absensiDate').value || new Date().toISOString().split('T')[0]).slice(0, 7);
                 renderAbsensiBulanan();
             }
         }
-
         function getCurrentTimeStr() {
             const now = new Date();
             return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
         }
-
         function getAbsensiRecord(dateStr, guruId) {
             if (!appData.absensi[dateStr]) appData.absensi[dateStr] = {};
             const r = appData.absensi[dateStr][guruId];
-            if (!r) {
-                return { status: 'Belum Absen', jamDatang: '-', jamPulang: '-', fotoDatang: null, fotoPulang: null };
-            }
-            return {
-                status: r.status || 'Belum Absen',
-                jamDatang: r.jamDatang || r.jam || '-',
-                jamPulang: r.jamPulang || '-',
-                fotoDatang: r.fotoDatang || r.foto || null,
-                fotoPulang: r.fotoPulang || null
-            };
+            if (!r) return { status: 'Belum Absen', jamDatang: '-', jamPulang: '-', fotoDatang: null, fotoPulang: null };
+            return { status: r.status || 'Belum Absen', jamDatang: r.jamDatang || r.jam || '-', jamPulang: r.jamPulang || '-', fotoDatang: r.fotoDatang || r.foto || null, fotoPulang: r.fotoPulang || null };
         }
-
         function renderAbsensi() {
             const dateStr = document.getElementById('absensiDate').value;
             if (!appData.absensi[dateStr]) appData.absensi[dateStr] = {};
             const counts = { Hadir: 0, Izin: 0, Sakit: 0, Alpha: 0, 'Dinas Luar': 0 };
-
-            appData.guru.forEach(g => {
-                const rec = getAbsensiRecord(dateStr, g.id);
-                if (rec.status && counts[rec.status] !== undefined) counts[rec.status]++;
-            });
+            appData.guru.forEach(g => { const rec = getAbsensiRecord(dateStr, g.id); if (counts[rec.status] !== undefined) counts[rec.status]++; });
 
             document.getElementById('absensiRekap').innerHTML = `
                 <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-center"><p class="text-xs text-emerald-700 font-medium">Hadir</p><p class="text-xl font-bold text-emerald-800">${counts.Hadir}</p></div>
@@ -1509,352 +1365,130 @@ function doPost(e) {
 
             document.getElementById('tableAbsensiBody').innerHTML = appData.guru.map((g, idx) => {
                 const rec = getAbsensiRecord(dateStr, g.id);
-                const badge = rec.status === 'Hadir' ? 'bg-emerald-100 text-emerald-700'
-                    : rec.status === 'Izin' ? 'bg-blue-100 text-blue-700'
-                    : rec.status === 'Sakit' ? 'bg-amber-100 text-amber-700'
-                    : rec.status === 'Dinas Luar' ? 'bg-purple-100 text-purple-700'
-                    : rec.status === 'Alpha' ? 'bg-red-100 text-red-700'
-                    : 'bg-slate-100 text-slate-600';
-
+                const badge = rec.status === 'Hadir' ? 'bg-emerald-100 text-emerald-700' : rec.status === 'Izin' ? 'bg-blue-100 text-blue-700' : rec.status === 'Sakit' ? 'bg-amber-100 text-amber-700' : rec.status === 'Dinas Luar' ? 'bg-purple-100 text-purple-700' : rec.status === 'Alpha' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-600';
                 const fotoDatangHtml = rec.fotoDatang
-                    ? `<div class="flex items-center gap-1.5">
-                        <button onclick="previewSelfieModal(${g.id}, 'datang')" class="w-9 h-9 rounded-lg overflow-hidden border border-emerald-300 shadow-sm shrink-0" title="Lihat Selfie Datang">
-                            <img src="${rec.fotoDatang}" class="w-full h-full object-cover">
-                        </button>
-                        <button onclick="removeSelfie(${g.id}, 'datang')" class="no-print text-xs text-red-500 hover:text-red-700" title="Hapus Foto"><i class="fa-solid fa-trash-can"></i></button>
-                       </div>`
-                    : `<label class="no-print cursor-pointer inline-flex items-center gap-1 px-2 py-1 bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-[11px] font-semibold rounded-lg border border-slate-200 transition-colors">
-                        <i class="fa-solid fa-camera"></i><span>Selfie</span>
-                        <input type="file" accept="image/*" capture="user" class="hidden" onchange="uploadSelfie(event, ${g.id}, 'datang')">
-                       </label>`;
-
+                    ? `<div class="flex items-center gap-1.5"><button onclick="previewSelfieModal(${g.id}, 'datang')" class="w-9 h-9 rounded-lg overflow-hidden border border-emerald-300 shadow-sm shrink-0"><img src="${rec.fotoDatang}" class="w-full h-full object-cover"></button><button onclick="removeSelfie(${g.id}, 'datang')" class="no-print text-xs text-red-500 hover:text-red-700"><i class="fa-solid fa-trash-can"></i></button></div>`
+                    : `<label class="no-print cursor-pointer inline-flex items-center gap-1 px-2 py-1 bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-[11px] font-semibold rounded-lg border border-slate-200"><i class="fa-solid fa-camera"></i><span>Selfie</span><input type="file" accept="image/*" capture="user" class="hidden" onchange="uploadSelfie(event, ${g.id}, 'datang')"></label>`;
                 const fotoPulangHtml = rec.fotoPulang
-                    ? `<div class="flex items-center gap-1.5">
-                        <button onclick="previewSelfieModal(${g.id}, 'pulang')" class="w-9 h-9 rounded-lg overflow-hidden border border-blue-300 shadow-sm shrink-0" title="Lihat Selfie Pulang">
-                            <img src="${rec.fotoPulang}" class="w-full h-full object-cover">
-                        </button>
-                        <button onclick="removeSelfie(${g.id}, 'pulang')" class="no-print text-xs text-red-500 hover:text-red-700" title="Hapus Foto"><i class="fa-solid fa-trash-can"></i></button>
-                       </div>`
-                    : `<label class="no-print cursor-pointer inline-flex items-center gap-1 px-2 py-1 bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-[11px] font-semibold rounded-lg border border-slate-200 transition-colors">
-                        <i class="fa-solid fa-camera"></i><span>Selfie</span>
-                        <input type="file" accept="image/*" capture="user" class="hidden" onchange="uploadSelfie(event, ${g.id}, 'pulang')">
-                       </label>`;
-
-                return `
-                    <tr class="hover:bg-slate-50/80">
-                        <td class="py-3 px-3 text-center text-slate-500">${idx + 1}</td>
-                        <td class="py-3 px-3">
-                            <p class="font-semibold text-slate-800">${g.nama}</p>
-                            <p class="text-[11px] text-slate-500">${g.jabatan}</p>
-                        </td>
-                        <td class="py-3 px-3">
-                            <div class="flex flex-col items-center gap-1.5">
-                                <div class="flex items-center gap-2">
-                                    <span class="font-mono text-xs font-bold ${rec.jamDatang !== '-' ? 'text-emerald-700' : 'text-slate-400'}">${rec.jamDatang}</span>
-                                    <button onclick="absenJam(${g.id}, 'datang')" class="no-print px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold rounded-lg shadow-sm transition-colors flex items-center gap-1" title="Catat Jam Datang Sekarang">
-                                        <i class="fa-solid fa-right-to-bracket"></i> Datang
-                                    </button>
-                                </div>
-                                ${fotoDatangHtml}
-                            </div>
-                        </td>
-                        <td class="py-3 px-3">
-                            <div class="flex flex-col items-center gap-1.5">
-                                <div class="flex items-center gap-2">
-                                    <span class="font-mono text-xs font-bold ${rec.jamPulang !== '-' ? 'text-blue-700' : 'text-slate-400'}">${rec.jamPulang}</span>
-                                    <button onclick="absenJam(${g.id}, 'pulang')" class="no-print px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold rounded-lg shadow-sm transition-colors flex items-center gap-1" title="Catat Jam Pulang Sekarang">
-                                        <i class="fa-solid fa-right-from-bracket"></i> Pulang
-                                    </button>
-                                </div>
-                                ${fotoPulangHtml}
-                            </div>
-                        </td>
-                        <td class="py-3 px-3 text-center">
-                            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${badge}">${rec.status}</span>
-                        </td>
-                        <td class="py-3 px-3 no-print">
-                            <div class="flex flex-wrap gap-1">
-                                <button onclick="setAbsensi(${g.id},'Hadir')" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Hadir</button>
-                                <button onclick="setAbsensi(${g.id},'Izin')" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100">Izin</button>
-                                <button onclick="setAbsensi(${g.id},'Sakit')" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100">Sakit</button>
-                                <button onclick="setAbsensi(${g.id},'Dinas Luar')" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-purple-50 text-purple-700 hover:bg-purple-100">DL</button>
-                                <button onclick="setAbsensi(${g.id},'Alpha')" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-red-50 text-red-700 hover:bg-red-100">Alpha</button>
-                            </div>
-                        </td>
-                    </tr>`;
+                    ? `<div class="flex items-center gap-1.5"><button onclick="previewSelfieModal(${g.id}, 'pulang')" class="w-9 h-9 rounded-lg overflow-hidden border border-blue-300 shadow-sm shrink-0"><img src="${rec.fotoPulang}" class="w-full h-full object-cover"></button><button onclick="removeSelfie(${g.id}, 'pulang')" class="no-print text-xs text-red-500 hover:text-red-700"><i class="fa-solid fa-trash-can"></i></button></div>`
+                    : `<label class="no-print cursor-pointer inline-flex items-center gap-1 px-2 py-1 bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 text-[11px] font-semibold rounded-lg border border-slate-200"><i class="fa-solid fa-camera"></i><span>Selfie</span><input type="file" accept="image/*" capture="user" class="hidden" onchange="uploadSelfie(event, ${g.id}, 'pulang')"></label>`;
+                return `<tr class="hover:bg-slate-50/80"><td class="py-3 px-3 text-center text-slate-500">${idx+1}</td><td class="py-3 px-3"><p class="font-semibold text-slate-800">${g.nama}</p><p class="text-[11px] text-slate-500">${g.jabatan}</p></td><td class="py-3 px-3"><div class="flex flex-col items-center gap-1.5"><div class="flex items-center gap-2"><span class="font-mono text-xs font-bold ${rec.jamDatang!=='-'?'text-emerald-700':'text-slate-400'}">${rec.jamDatang}</span><button onclick="absenJam(${g.id}, 'datang')" class="no-print px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold rounded-lg"><i class="fa-solid fa-right-to-bracket"></i> Datang</button></div>${fotoDatangHtml}</div></td><td class="py-3 px-3"><div class="flex flex-col items-center gap-1.5"><div class="flex items-center gap-2"><span class="font-mono text-xs font-bold ${rec.jamPulang!=='-'?'text-blue-700':'text-slate-400'}">${rec.jamPulang}</span><button onclick="absenJam(${g.id}, 'pulang')" class="no-print px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold rounded-lg"><i class="fa-solid fa-right-from-bracket"></i> Pulang</button></div>${fotoPulangHtml}</div></td><td class="py-3 px-3 text-center"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${badge}">${rec.status}</span></td><td class="py-3 px-3 no-print"><div class="flex flex-wrap gap-1"><button onclick="setAbsensi(${g.id},'Hadir')" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-emerald-50 text-emerald-700">Hadir</button><button onclick="setAbsensi(${g.id},'Izin')" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-blue-50 text-blue-700">Izin</button><button onclick="setAbsensi(${g.id},'Sakit')" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-amber-50 text-amber-700">Sakit</button><button onclick="setAbsensi(${g.id},'Dinas Luar')" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-purple-50 text-purple-700">DL</button><button onclick="setAbsensi(${g.id},'Alpha')" class="px-2 py-1 text-[11px] font-semibold rounded-lg bg-red-50 text-red-700">Alpha</button></div></td></tr>`;
             }).join('');
         }
-
         function absenJam(guruId, tipe) {
             const dateStr = document.getElementById('absensiDate').value;
             const rec = getAbsensiRecord(dateStr, guruId);
             const jamNow = getCurrentTimeStr();
-
-            if (tipe === 'datang') {
-                rec.jamDatang = jamNow;
-                rec.status = 'Hadir';
-                showToast(`Jam kedatangan dicatat: ${jamNow}`);
-            } else {
-                rec.jamPulang = jamNow;
-                if (rec.status === 'Belum Absen') rec.status = 'Hadir';
-                showToast(`Jam kepulangan dicatat: ${jamNow}`);
-            }
-
-            appData.absensi[dateStr][guruId] = rec;
-            saveData();
-            renderAbsensi();
+            if (tipe === 'datang') { rec.jamDatang = jamNow; rec.status = 'Hadir'; showToast(`Jam kedatangan dicatat: ${jamNow}`); }
+            else { rec.jamPulang = jamNow; if (rec.status === 'Belum Absen') rec.status = 'Hadir'; showToast(`Jam kepulangan dicatat: ${jamNow}`); }
+            appData.absensi[dateStr][guruId] = rec; saveData(); renderAbsensi();
         }
-
         function setAbsensi(guruId, status) {
             const dateStr = document.getElementById('absensiDate').value;
             const rec = getAbsensiRecord(dateStr, guruId);
             rec.status = status;
-            if (status === 'Hadir' && rec.jamDatang === '-') {
-                rec.jamDatang = getCurrentTimeStr();
-            } else if (status !== 'Hadir') {
-                rec.jamDatang = '-';
-                rec.jamPulang = '-';
-            }
-            appData.absensi[dateStr][guruId] = rec;
-            saveData();
-            renderAbsensi();
-            showToast(`Status diubah menjadi ${status}`);
+            if (status === 'Hadir' && rec.jamDatang === '-') rec.jamDatang = getCurrentTimeStr();
+            else if (status !== 'Hadir') { rec.jamDatang = '-'; rec.jamPulang = '-'; }
+            appData.absensi[dateStr][guruId] = rec; saveData(); renderAbsensi(); showToast(`Status diubah menjadi ${status}`);
         }
-
         function uploadSelfie(event, guruId, tipe = 'datang') {
-            const file = event.target.files[0];
-            if (!file) return;
+            const file = event.target.files[0]; if (!file) return;
+            showToast('Mengunggah foto selfie ke Google Drive...');
             const reader = new FileReader();
             reader.onload = e => {
                 const img = new Image();
-                img.onload = () => {
+                img.onload = async () => {
                     const canvas = document.createElement('canvas');
-                    const scale = Math.min(1, 480 / img.width);
-                    canvas.width = img.width * scale;
-                    canvas.height = img.height * scale;
+                    const scale = Math.min(1, 720 / img.width);
+                    canvas.width = img.width * scale; canvas.height = img.height * scale;
                     canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-
                     const dateStr = document.getElementById('absensiDate').value;
-                    const rec = getAbsensiRecord(dateStr, guruId);
-                    const base64 = canvas.toDataURL('image/jpeg', 0.7);
-                    const jamNow = getCurrentTimeStr();
-
-                    if (tipe === 'datang') {
-                        rec.fotoDatang = base64;
-                        if (rec.jamDatang === '-') rec.jamDatang = jamNow;
-                        if (rec.status === 'Belum Absen') rec.status = 'Hadir';
-                    } else {
-                        rec.fotoPulang = base64;
-                        if (rec.jamPulang === '-') rec.jamPulang = jamNow;
-                        if (rec.status === 'Belum Absen') rec.status = 'Hadir';
-                    }
-
-                    appData.absensi[dateStr][guruId] = rec;
-                    saveData();
-                    renderAbsensi();
-                    showToast(`Foto selfie ${tipe === 'datang' ? 'kedatangan' : 'kepulangan'} berhasil diunggah!`);
+                    const guru = appData.guru.find(x => x.id === guruId);
+                    const safeName = (guru ? guru.nama : 'guru').replace(/[^a-zA-Z0-9]/g, '_');
+                    const fileName = `selfie_${tipe}_${dateStr}_${safeName}_${Date.now()}.jpg`;
+                    const base64 = canvas.toDataURL('image/jpeg', 0.72);
+                    try {
+                        const driveUrl = await uploadFileToGoogleDrive(base64, fileName, 'image/jpeg', 'absensi');
+                        const rec = getAbsensiRecord(dateStr, guruId);
+                        const jamNow = getCurrentTimeStr();
+                        if (tipe === 'datang') { rec.fotoDatang = driveUrl; if (rec.jamDatang === '-') rec.jamDatang = jamNow; if (rec.status === 'Belum Absen') rec.status = 'Hadir'; }
+                        else { rec.fotoPulang = driveUrl; if (rec.jamPulang === '-') rec.jamPulang = jamNow; if (rec.status === 'Belum Absen') rec.status = 'Hadir'; }
+                        appData.absensi[dateStr][guruId] = rec; saveData(); renderAbsensi();
+                        showToast(`Foto selfie ${tipe === 'datang' ? 'kedatangan' : 'kepulangan'} tersimpan di Drive!`);
+                    } catch (err) { showToast('Gagal upload foto ke Drive: ' + err.message, 'error'); }
                 };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
-
         function previewSelfieModal(guruId, tipe = 'datang') {
             const dateStr = document.getElementById('absensiDate').value;
             const rec = getAbsensiRecord(dateStr, guruId);
             const g = appData.guru.find(x => x.id === guruId);
             const foto = tipe === 'datang' ? rec.fotoDatang : rec.fotoPulang;
             const jam = tipe === 'datang' ? rec.jamDatang : rec.jamPulang;
-            const label = tipe === 'datang' ? 'Kedatangan' : 'Kepulangan';
             if (!foto) return;
-
-            document.getElementById('modalContent').innerHTML = `
-                <div class="p-6">
-                    <div class="flex justify-between mb-4">
-                        <div>
-                            <h3 class="text-lg font-bold text-navy-900">Bukti Foto Selfie ${label}</h3>
-                            <p class="text-xs text-slate-500">${g ? g.nama : ''} &bull; ${dateStr} &bull; Pukul ${jam}</p>
-                        </div>
-                        <button onclick="closeModal()"><i class="fa-solid fa-xmark text-lg"></i></button>
-                    </div>
-                    <img src="${foto}" class="w-full max-h-[60vh] object-contain rounded-xl border border-slate-200">
-                </div>`;
+            document.getElementById('modalContent').innerHTML = `<div class="p-6"><div class="flex justify-between mb-4"><div><h3 class="text-lg font-bold text-navy-900">Bukti Foto Selfie ${tipe==='datang'?'Kedatangan':'Kepulangan'}</h3><p class="text-xs text-slate-500">${g?g.nama:''} &bull; ${dateStr} &bull; Pukul ${jam}</p></div><button onclick="closeModal()"><i class="fa-solid fa-xmark text-lg"></i></button></div><img src="${foto}" class="w-full max-h-[60vh] object-contain rounded-xl border border-slate-200"></div>`;
             document.getElementById('modalBackdrop').classList.remove('hidden');
         }
-
         function removeSelfie(guruId, tipe = 'datang') {
             const dateStr = document.getElementById('absensiDate').value;
             const rec = getAbsensiRecord(dateStr, guruId);
-            if (tipe === 'datang') rec.fotoDatang = null;
-            else rec.fotoPulang = null;
-            appData.absensi[dateStr][guruId] = rec;
-            saveData();
-            renderAbsensi();
-            showToast(`Foto selfie ${tipe === 'datang' ? 'kedatangan' : 'kepulangan'} dihapus`);
+            if (tipe === 'datang') rec.fotoDatang = null; else rec.fotoPulang = null;
+            appData.absensi[dateStr][guruId] = rec; saveData(); renderAbsensi(); showToast('Foto selfie dihapus');
         }
-
         function markAllHadir() {
             const dateStr = document.getElementById('absensiDate').value;
             const jam = getCurrentTimeStr();
-            appData.guru.forEach(g => {
-                const rec = getAbsensiRecord(dateStr, g.id);
-                rec.status = 'Hadir';
-                if (rec.jamDatang === '-') rec.jamDatang = jam;
-                appData.absensi[dateStr][g.id] = rec;
-            });
-            saveData();
-            renderAbsensi();
-            showToast('Semua guru ditandai Hadir');
+            appData.guru.forEach(g => { const rec = getAbsensiRecord(dateStr, g.id); rec.status = 'Hadir'; if (rec.jamDatang === '-') rec.jamDatang = jam; appData.absensi[dateStr][g.id] = rec; });
+            saveData(); renderAbsensi(); showToast('Semua guru ditandai Hadir');
         }
-
-        // ==================== REKAP ABSENSI 1 BULAN ====================
         function renderAbsensiBulanan() {
-            const monthStr = document.getElementById('absensiMonth').value;
-            if (!monthStr) return;
-
+            const monthStr = document.getElementById('absensiMonth').value; if (!monthStr) return;
             const [year, month] = monthStr.split('-');
-            const monthDate = new Date(parseInt(year), parseInt(month) - 1, 1);
-            const monthLabel = monthDate.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
-            document.getElementById('rekapBulananTitle').textContent = `Rekap Kehadiran Guru - Bulan ${monthLabel}`;
-
+            document.getElementById('rekapBulananTitle').textContent = `Rekap Kehadiran Guru - Bulan ${new Date(parseInt(year), parseInt(month) - 1, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })}`;
             const datesInMonth = Object.keys(appData.absensi).filter(d => d.startsWith(monthStr)).sort();
-
             let totalH = 0, totalI = 0, totalS = 0, totalDL = 0, totalA = 0;
-
             const rows = appData.guru.map((g, idx) => {
                 let h = 0, i = 0, s = 0, dl = 0, a = 0;
-
                 datesInMonth.forEach(d => {
                     const rec = getAbsensiRecord(d, g.id);
-                    if (rec.status === 'Hadir') h++;
-                    else if (rec.status === 'Izin') i++;
-                    else if (rec.status === 'Sakit') s++;
-                    else if (rec.status === 'Dinas Luar') dl++;
-                    else if (rec.status === 'Alpha') a++;
+                    if (rec.status === 'Hadir') h++; else if (rec.status === 'Izin') i++; else if (rec.status === 'Sakit') s++; else if (rec.status === 'Dinas Luar') dl++; else if (rec.status === 'Alpha') a++;
                 });
-
                 totalH += h; totalI += i; totalS += s; totalDL += dl; totalA += a;
                 const totalTercatat = h + i + s + dl + a;
                 const persen = totalTercatat > 0 ? Math.round(((h + dl) / totalTercatat) * 100) : 0;
                 const persenColor = persen >= 90 ? 'text-emerald-700 bg-emerald-50' : persen >= 75 ? 'text-blue-700 bg-blue-50' : 'text-red-700 bg-red-50';
-
-                return `
-                    <tr class="hover:bg-slate-50/80">
-                        <td class="py-3 px-3 text-center text-slate-500">${idx + 1}</td>
-                        <td class="py-3 px-3 font-semibold text-slate-800">${g.nama}</td>
-                        <td class="py-3 px-2 text-center font-bold text-emerald-700">${h}</td>
-                        <td class="py-3 px-2 text-center font-semibold text-blue-700">${i}</td>
-                        <td class="py-3 px-2 text-center font-semibold text-amber-700">${s}</td>
-                        <td class="py-3 px-2 text-center font-semibold text-purple-700">${dl}</td>
-                        <td class="py-3 px-2 text-center font-semibold text-red-700">${a}</td>
-                        <td class="py-3 px-3 text-center font-mono text-xs">${totalTercatat} Hari</td>
-                        <td class="py-3 px-3 text-center">
-                            <span class="px-2 py-0.5 rounded-lg text-xs font-bold ${persenColor}">${persen}%</span>
-                        </td>
-                        <td class="py-3 px-3 text-center">
-                            <button onclick="openDetailAbsensiBulanModal(${g.id}, '${monthStr}')" class="px-2.5 py-1 bg-slate-100 hover:bg-blue-50 text-blue-600 text-xs font-semibold rounded-lg transition-colors">
-                                <i class="fa-solid fa-eye mr-1"></i> Rincian
-                            </button>
-                        </td>
-                    </tr>`;
+                return `<tr class="hover:bg-slate-50/80"><td class="py-3 px-3 text-center text-slate-500">${idx+1}</td><td class="py-3 px-3 font-semibold text-slate-800">${g.nama}</td><td class="py-3 px-2 text-center font-bold text-emerald-700">${h}</td><td class="py-3 px-2 text-center font-semibold text-blue-700">${i}</td><td class="py-3 px-2 text-center font-semibold text-amber-700">${s}</td><td class="py-3 px-2 text-center font-semibold text-purple-700">${dl}</td><td class="py-3 px-2 text-center font-semibold text-red-700">${a}</td><td class="py-3 px-3 text-center font-mono text-xs">${totalTercatat} Hari</td><td class="py-3 px-3 text-center"><span class="px-2 py-0.5 rounded-lg text-xs font-bold ${persenColor}">${persen}%</span></td><td class="py-3 px-3 text-center"><button onclick="openDetailAbsensiBulanModal(${g.id}, '${monthStr}')" class="px-2.5 py-1 bg-slate-100 hover:bg-blue-50 text-blue-600 text-xs font-semibold rounded-lg"><i class="fa-solid fa-eye mr-1"></i> Rincian</button></td></tr>`;
             }).join('');
-
             document.getElementById('rekapBulananSummary').innerHTML = `
                 <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-center"><p class="text-xs text-emerald-700 font-medium">Total Hadir</p><p class="text-xl font-bold text-emerald-800">${totalH}</p></div>
                 <div class="bg-blue-50 border border-blue-200 p-3 rounded-xl text-center"><p class="text-xs text-blue-700 font-medium">Total Izin</p><p class="text-xl font-bold text-blue-800">${totalI}</p></div>
                 <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl text-center"><p class="text-xs text-amber-700 font-medium">Total Sakit</p><p class="text-xl font-bold text-amber-800">${totalS}</p></div>
                 <div class="bg-purple-50 border border-purple-200 p-3 rounded-xl text-center"><p class="text-xs text-purple-700 font-medium">Total Dinas Luar</p><p class="text-xl font-bold text-purple-800">${totalDL}</p></div>
                 <div class="bg-red-50 border border-red-200 p-3 rounded-xl text-center col-span-2 sm:col-span-1"><p class="text-xs text-red-700 font-medium">Total Alpha</p><p class="text-xl font-bold text-red-800">${totalA}</p></div>`;
-
             document.getElementById('tableRekapBulananBody').innerHTML = rows || `<tr><td colspan="10" class="py-8 text-center text-slate-400">Belum ada data absensi pada bulan ini.</td></tr>`;
         }
-
         function openDetailAbsensiBulanModal(guruId, monthStr) {
             const g = appData.guru.find(x => x.id === guruId);
             const datesInMonth = Object.keys(appData.absensi).filter(d => d.startsWith(monthStr)).sort();
             const listHtml = datesInMonth.map(d => {
-                const rec = getAbsensiRecord(d, guruId);
-                if (rec.status === 'Belum Absen') return '';
-                return `
-                    <tr class="border-b border-slate-100 text-xs">
-                        <td class="py-2 px-3 font-mono">${d}</td>
-                        <td class="py-2 px-3 font-semibold">${rec.status}</td>
-                        <td class="py-2 px-3 text-center font-mono text-emerald-700">${rec.jamDatang}</td>
-                        <td class="py-2 px-3 text-center font-mono text-blue-700">${rec.jamPulang}</td>
-                    </tr>`;
+                const rec = getAbsensiRecord(d, guruId); if (rec.status === 'Belum Absen') return '';
+                return `<tr class="border-b border-slate-100 text-xs"><td class="py-2 px-3 font-mono">${d}</td><td class="py-2 px-3 font-semibold">${rec.status}</td><td class="py-2 px-3 text-center font-mono text-emerald-700">${rec.jamDatang}</td><td class="py-2 px-3 text-center font-mono text-blue-700">${rec.jamPulang}</td></tr>`;
             }).filter(Boolean).join('');
-
-            document.getElementById('modalContent').innerHTML = `
-                <div class="p-6">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <h3 class="text-lg font-bold text-navy-900">Rincian Jam Absensi</h3>
-                            <p class="text-xs text-slate-500">${g ? g.nama : ''} &bull; Bulan ${monthStr}</p>
-                        </div>
-                        <button onclick="closeModal()"><i class="fa-solid fa-xmark text-lg"></i></button>
-                    </div>
-                    <div class="max-h-80 overflow-y-auto border border-slate-200 rounded-xl">
-                        <table class="w-full text-left border-collapse">
-                            <thead class="bg-slate-50 text-xs font-semibold text-slate-600 sticky top-0">
-                                <tr>
-                                    <th class="py-2 px-3">Tanggal</th>
-                                    <th class="py-2 px-3">Status</th>
-                                    <th class="py-2 px-3 text-center">Datang</th>
-                                    <th class="py-2 px-3 text-center">Pulang</th>
-                                </tr>
-                            </thead>
-                            <tbody>${listHtml || '<tr><td colspan="4" class="py-6 text-center text-slate-400">Belum ada catatan pada bulan ini.</td></tr>'}</tbody>
-                        </table>
-                    </div>
-                </div>`;
+            document.getElementById('modalContent').innerHTML = `<div class="p-6"><div class="flex justify-between items-start mb-4"><div><h3 class="text-lg font-bold text-navy-900">Rincian Jam Absensi</h3><p class="text-xs text-slate-500">${g?g.nama:''} &bull; Bulan ${monthStr}</p></div><button onclick="closeModal()"><i class="fa-solid fa-xmark text-lg"></i></button></div><div class="max-h-80 overflow-y-auto border border-slate-200 rounded-xl"><table class="w-full text-left border-collapse"><thead class="bg-slate-50 text-xs font-semibold text-slate-600 sticky top-0"><tr><th class="py-2 px-3">Tanggal</th><th class="py-2 px-3">Status</th><th class="py-2 px-3 text-center">Datang</th><th class="py-2 px-3 text-center">Pulang</th></tr></thead><tbody>${listHtml || '<tr><td colspan="4" class="py-6 text-center text-slate-400">Belum ada catatan pada bulan ini.</td></tr>'}</tbody></table></div></div>`;
             document.getElementById('modalBackdrop').classList.remove('hidden');
         }
-
-        // ==================== RESET DATA KEHADIRAN ====================
         function confirmResetAbsensiHariIni() {
             const dateStr = document.getElementById('absensiDate').value;
-            openConfirmModal(
-                'Reset Kehadiran Hari Ini?',
-                `Seluruh data jam datang, jam pulang, status, dan foto selfie pada tanggal ${dateStr} akan dihapus.`,
-                () => {
-                    delete appData.absensi[dateStr];
-                    saveData();
-                    renderAbsensi();
-                    showToast(`Data kehadiran tanggal ${dateStr} berhasil direset`);
-                }
-            );
+            openConfirmModal('Reset Kehadiran Hari Ini?', `Data kehadiran tanggal ${dateStr} akan dihapus.`, () => { delete appData.absensi[dateStr]; saveData(); renderAbsensi(); showToast(`Data tanggal ${dateStr} direset`); });
         }
-
         function confirmResetAbsensiBulanIni() {
-            const monthStr = document.getElementById('absensiMonth').value;
-            if (!monthStr) return;
-            openConfirmModal(
-                'Reset Kehadiran Bulan Ini?',
-                `Seluruh data kehadiran guru pada bulan ${monthStr} akan dihapus secara permanen.`,
-                () => {
-                    Object.keys(appData.absensi).forEach(d => {
-                        if (d.startsWith(monthStr)) delete appData.absensi[d];
-                    });
-                    saveData();
-                    renderAbsensi();
-                    renderAbsensiBulanan();
-                    showToast(`Data kehadiran bulan ${monthStr} berhasil direset`);
-                }
-            );
+            const monthStr = document.getElementById('absensiMonth').value; if (!monthStr) return;
+            openConfirmModal('Reset Kehadiran Bulan Ini?', `Data kehadiran bulan ${monthStr} akan dihapus.`, () => { Object.keys(appData.absensi).forEach(d => { if (d.startsWith(monthStr)) delete appData.absensi[d]; }); saveData(); renderAbsensi(); renderAbsensiBulanan(); showToast(`Data bulan ${monthStr} direset`); });
         }
-
         function confirmResetSemuaAbsensi() {
-            openConfirmModal(
-                'Reset Semua Data Kehadiran?',
-                'PERINGATAN: Seluruh riwayat daftar hadir guru di semua tanggal dan bulan akan dihapus tanpa memengaruhi data guru, jadwal, atau supervisi.',
-                () => {
-                    appData.absensi = {};
-                    saveData();
-                    renderAbsensi();
-                    renderAbsensiBulanan();
-                    showToast('Semua data kehadiran guru berhasil direset');
-                }
-            );
+            openConfirmModal('Reset Semua Data Kehadiran?', 'Seluruh riwayat daftar hadir guru akan dihapus.', () => { appData.absensi = {}; saveData(); renderAbsensi(); renderAbsensiBulanan(); showToast('Semua data kehadiran direset'); });
         }
 
         // ==================== 3. JADWAL PELAJARAN ====================
@@ -1881,77 +1515,36 @@ function doPost(e) {
         }
         function deleteJadwal(id) { openConfirmModal('Hapus Jadwal?', 'Jadwal ini akan dihapus.', () => { appData.jadwal = appData.jadwal.filter(x => x.id !== id); saveData(); renderJadwal(); showToast('Jadwal dihapus'); }); }
 
-        // ==================== 4. SUPERVISI (UPLOAD DOKUMEN & UPLOAD FOTO TERPISAH) ====================
+        // ==================== 4. SUPERVISI ====================
         function renderSupervisi() {
             const tbody = document.getElementById('tableSupervisiBody');
-            if (appData.supervisi.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">Belum ada jadwal supervisi.</td></tr>`;
-                return;
-            }
+            if (appData.supervisi.length === 0) { tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">Belum ada jadwal supervisi.</td></tr>`; return; }
             tbody.innerHTML = appData.supervisi.map(s => {
                 const statusBadge = s.status === 'Selesai' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700';
-
-                // Upload Dokumen
                 const docData = s.dokumen || s.bukti || null;
                 const docHtml = docData
-                    ? `<div class="flex items-center gap-2 bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-100">
-                        <i class="fa-solid fa-file-lines text-blue-600"></i>
-                        <div class="text-xs">
-                            <p class="font-semibold text-blue-900 truncate max-w-[115px]" title="${docData.name}">${docData.name}</p>
-                            <p class="text-[10px] text-blue-600">${docData.size}</p>
-                        </div>
-                        <button onclick="removeSupervisiDokumen(${s.id})" class="no-print text-red-500 hover:text-red-700 ml-1" title="Hapus Dokumen"><i class="fa-solid fa-xmark"></i></button>
-                       </div>`
-                    : `<label class="no-print cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-semibold rounded-lg border border-slate-200 transition-colors">
-                        <i class="fa-solid fa-file-arrow-up"></i> Dokumen
-                        <input type="file" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx" onchange="uploadSupervisiDokumen(event, ${s.id})">
-                       </label>`;
-
-                // Upload Foto
+                    ? `<div class="flex items-center gap-2 bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-100"><i class="fa-solid fa-file-lines text-blue-600"></i><div class="text-xs">${docData.url ? `<a href="${docData.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-700 hover:underline truncate block max-w-[115px]">${docData.name}</a>` : `<p class="font-semibold text-blue-900 truncate max-w-[115px]">${docData.name}</p>`}<p class="text-[10px] text-blue-600">${docData.size}</p></div><button onclick="removeSupervisiDokumen(${s.id})" class="no-print text-red-500 ml-1"><i class="fa-solid fa-xmark"></i></button></div>`
+                    : `<label class="no-print cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-100 hover:bg-blue-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-200"><i class="fa-solid fa-file-arrow-up"></i> Dokumen<input type="file" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx" onchange="uploadSupervisiDokumen(event, ${s.id})"></label>`;
                 const fotoHtml = s.foto
-                    ? `<div class="flex items-center gap-2">
-                        <button onclick="previewSupervisiFoto(${s.id})" class="w-10 h-10 rounded-lg overflow-hidden border border-slate-200 shadow-sm shrink-0" title="Lihat Foto Penuh">
-                            <img src="${s.foto}" alt="Foto Supervisi" class="w-full h-full object-cover">
-                        </button>
-                        <button onclick="previewSupervisiFoto(${s.id})" class="no-print text-xs font-semibold text-blue-600 hover:underline">Lihat</button>
-                        <button onclick="removeSupervisiFoto(${s.id})" class="no-print text-xs text-red-500 hover:text-red-700" title="Hapus Foto"><i class="fa-solid fa-trash-can"></i></button>
-                       </div>`
-                    : `<label class="no-print cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 text-xs font-semibold rounded-lg border border-slate-200 transition-colors">
-                        <i class="fa-solid fa-image"></i> Foto
-                        <input type="file" class="hidden" accept="image/*" onchange="uploadSupervisiFoto(event, ${s.id})">
-                       </label>`;
-
-                return `
-                    <tr class="hover:bg-slate-50/80">
-                        <td class="py-3 px-4 font-semibold text-slate-800">${s.guru}</td>
-                        <td class="py-3 px-4 text-slate-600">${s.kelas}</td>
-                        <td class="py-3 px-4 font-mono text-xs text-slate-600">${s.tanggal}</td>
-                        <td class="py-3 px-4 text-slate-600 text-xs">${s.supervisor}</td>
-                        <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${statusBadge}">${s.status}</span></td>
-                        <td class="py-3 px-4">${docHtml}</td>
-                        <td class="py-3 px-4">${fotoHtml}</td>
-                        <td class="py-3 px-4 text-xs text-slate-600 max-w-xs">${s.catatan}</td>
-                        <td class="py-3 px-4 text-center no-print">
-                            <div class="flex items-center justify-center gap-2">
-                                <button onclick="openSupervisiModal(${s.id})" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button>
-                                <button onclick="deleteSupervisi(${s.id})" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg"><i class="fa-solid fa-trash"></i></button>
-                            </div>
-                        </td>
-                    </tr>`;
+                    ? `<div class="flex items-center gap-2"><button onclick="previewSupervisiFoto(${s.id})" class="w-10 h-10 rounded-lg overflow-hidden border border-slate-200 shadow-sm shrink-0"><img src="${s.foto}" class="w-full h-full object-cover"></button><button onclick="previewSupervisiFoto(${s.id})" class="no-print text-xs font-semibold text-blue-600 hover:underline">Lihat</button><button onclick="removeSupervisiFoto(${s.id})" class="no-print text-xs text-red-500"><i class="fa-solid fa-trash-can"></i></button></div>`
+                    : `<label class="no-print cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-100 hover:bg-emerald-50 text-slate-700 text-xs font-semibold rounded-lg border border-slate-200"><i class="fa-solid fa-image"></i> Foto<input type="file" class="hidden" accept="image/*" onchange="uploadSupervisiFoto(event, ${s.id})"></label>`;
+                return `<tr class="hover:bg-slate-50/80"><td class="py-3 px-4 font-semibold text-slate-800">${s.guru}</td><td class="py-3 px-4 text-slate-600">${s.kelas}</td><td class="py-3 px-4 font-mono text-xs text-slate-600">${s.tanggal}</td><td class="py-3 px-4 text-slate-600 text-xs">${s.supervisor}</td><td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${statusBadge}">${s.status}</span></td><td class="py-3 px-4">${docHtml}</td><td class="py-3 px-4">${fotoHtml}</td><td class="py-3 px-4 text-xs text-slate-600 max-w-xs">${s.catatan}</td><td class="py-3 px-4 text-center no-print"><div class="flex items-center justify-center gap-2"><button onclick="openSupervisiModal(${s.id})" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteSupervisi(${s.id})" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg"><i class="fa-solid fa-trash"></i></button></div></td></tr>`;
             }).join('');
         }
-
         function uploadSupervisiDokumen(event, id) {
             const file = event.target.files[0]; if (!file) return;
             const sizeKB = (file.size / 1024).toFixed(1);
             const sizeStr = sizeKB > 1024 ? `${(sizeKB / 1024).toFixed(2)} MB` : `${sizeKB} KB`;
-            const idx = appData.supervisi.findIndex(s => s.id === id);
-            if (idx !== -1) {
-                appData.supervisi[idx].dokumen = { name: file.name, size: sizeStr };
-                appData.supervisi[idx].status = 'Selesai';
-                saveData(); renderSupervisi();
-                showToast(`Dokumen "${file.name}" berhasil diunggah`);
-            }
+            showToast(`Mengunggah "${file.name}" ke Google Drive...`);
+            const reader = new FileReader();
+            reader.onload = async e => {
+                try {
+                    const driveUrl = await uploadFileToGoogleDrive(e.target.result, file.name, file.type || 'application/octet-stream', 'supervisi_dokumen');
+                    const idx = appData.supervisi.findIndex(s => s.id === id);
+                    if (idx !== -1) { appData.supervisi[idx].dokumen = { name: file.name, size: sizeStr, url: driveUrl }; appData.supervisi[idx].status = 'Selesai'; saveData(); renderSupervisi(); showToast(`Dokumen "${file.name}" tersimpan di Drive!`); }
+                } catch (err) { showToast('Gagal upload dokumen: ' + err.message, 'error'); }
+            };
+            reader.readAsDataURL(file);
         }
         function removeSupervisiDokumen(id) {
             const idx = appData.supervisi.findIndex(s => s.id === id);
@@ -1959,22 +1552,28 @@ function doPost(e) {
         }
         function uploadSupervisiFoto(event, id) {
             const file = event.target.files[0]; if (!file) return;
+            showToast('Mengunggah foto supervisi ke Google Drive...');
             const reader = new FileReader();
             reader.onload = e => {
                 const img = new Image();
-                img.onload = () => {
+                img.onload = async () => {
                     const canvas = document.createElement('canvas');
-                    const scale = Math.min(1, 800 / img.width);
+                    const scale = Math.min(1, 1024 / img.width);
                     canvas.width = img.width * scale; canvas.height = img.height * scale;
                     canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                    const idx = appData.supervisi.findIndex(s => s.id === id);
-                    if (idx !== -1) {
-                        appData.supervisi[idx].foto = canvas.toDataURL('image/jpeg', 0.72);
-                        appData.supervisi[idx].status = 'Selesai';
-                        saveData(); renderSupervisi(); showToast('Foto supervisi berhasil diunggah');
-                    }
-                }; img.src = e.target.result;
-            }; reader.readAsDataURL(file);
+                    const s = appData.supervisi.find(x => x.id === id);
+                    const safeName = (s ? s.guru : 'guru').replace(/[^a-zA-Z0-9]/g, '_');
+                    const fileName = `supervisi_foto_${safeName}_${Date.now()}.jpg`;
+                    const base64 = canvas.toDataURL('image/jpeg', 0.75);
+                    try {
+                        const driveUrl = await uploadFileToGoogleDrive(base64, fileName, 'image/jpeg', 'supervisi_foto');
+                        const idx = appData.supervisi.findIndex(x => x.id === id);
+                        if (idx !== -1) { appData.supervisi[idx].foto = driveUrl; appData.supervisi[idx].status = 'Selesai'; saveData(); renderSupervisi(); showToast('Foto supervisi tersimpan di Drive!'); }
+                    } catch (err) { showToast('Gagal upload foto: ' + err.message, 'error'); }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
         }
         function previewSupervisiFoto(id) {
             const s = appData.supervisi.find(x => x.id === id); if (!s?.foto) return;
@@ -1986,7 +1585,7 @@ function doPost(e) {
             if (idx !== -1) { appData.supervisi[idx].foto = null; saveData(); renderSupervisi(); showToast('Foto supervisi dihapus'); }
         }
         function openSupervisiModal(id = null) {
-            const s = id ? appData.supervisi.find(x => x.id === id) : { guru: appData.guru[1]?.nama || '', kelas: 'Kelas 1', tanggal: new Date().toISOString().split('T')[0], supervisor: 'ANGGIT SULISTIYANTO, S.Pd', status: 'Terjadwal', catatan: '' };
+            const s = id ? appData.supervisi.find(x => x.id === id) : { guru: appData.guru[0]?.nama || '', kelas: 'Kelas 1', tanggal: new Date().toISOString().split('T')[0], supervisor: 'ANGGIT SULISTIYANTO, S.Pd', status: 'Terjadwal', catatan: '' };
             const guruOptions = appData.guru.map(g => `<option value="${g.nama}" ${s.guru===g.nama?'selected':''}>${g.nama}</option>`).join('');
             document.getElementById('modalContent').innerHTML = `<div class="p-6"><div class="flex justify-between mb-4"><h3 class="text-lg font-bold">${id?'Edit':'Tambah'} Jadwal Supervisi</h3><button onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></div><form onsubmit="saveSupervisi(event, ${id})" class="space-y-4"><div><label class="text-xs font-semibold">Nama Guru</label><select id="sGuru" class="w-full px-3 py-2 text-sm border rounded-xl">${guruOptions}</select></div><div class="grid grid-cols-2 gap-3"><div><label class="text-xs font-semibold">Kelas</label><input type="text" id="sKelas" value="${s.kelas}" required class="w-full px-3 py-2 text-sm border rounded-xl"></div><div><label class="text-xs font-semibold">Tanggal</label><input type="date" id="sTanggal" value="${s.tanggal}" required class="w-full px-3 py-2 text-sm border rounded-xl"></div></div><div class="grid grid-cols-2 gap-3"><div><label class="text-xs font-semibold">Supervisor</label><input type="text" id="sSupervisor" value="${s.supervisor}" required class="w-full px-3 py-2 text-sm border rounded-xl"></div><div><label class="text-xs font-semibold">Status</label><select id="sStatus" class="w-full px-3 py-2 text-sm border rounded-xl"><option value="Terjadwal" ${s.status==='Terjadwal'?'selected':''}>Terjadwal</option><option value="Selesai" ${s.status==='Selesai'?'selected':''}>Selesai</option></select></div></div><div><label class="text-xs font-semibold">Catatan Hasil</label><textarea id="sCatatan" rows="3" class="w-full px-3 py-2 text-sm border rounded-xl">${s.catatan}</textarea></div><div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 bg-slate-100 rounded-xl text-sm font-semibold">Batal</button><button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-semibold">Simpan</button></div></form></div>`;
             document.getElementById('modalBackdrop').classList.remove('hidden');
@@ -2029,13 +1628,13 @@ function doPost(e) {
         }
         function deleteEkinerja(id) { openConfirmModal('Hapus Penilaian?', 'Data e-Kinerja ini akan dihapus.', () => { appData.ekinerja = appData.ekinerja.filter(x => x.id !== id); saveData(); renderEkinerja(); showToast('Penilaian dihapus'); }); }
 
-        // ==================== 6. IZIN GURU (DENGAN TOMBOL EDIT) ====================
+        // ==================== 6. IZIN GURU ====================
         function renderIzin() {
             const q = (document.getElementById('searchIzin').value || '').toLowerCase();
             const filtered = appData.izin.filter(iz => iz.guru.toLowerCase().includes(q) || iz.keterangan.toLowerCase().includes(q) || iz.jenis.toLowerCase().includes(q));
             document.getElementById('tableIzinBody').innerHTML = filtered.length === 0
                 ? `<tr><td colspan="7" class="py-8 text-center text-slate-400">Tidak ada catatan izin guru.</td></tr>`
-                : filtered.map((iz, idx) => `<tr class="hover:bg-slate-50/80"><td class="py-3 px-4 text-center text-slate-500">${idx+1}</td><td class="py-3 px-4 font-semibold">${iz.guru}</td><td class="py-3 px-4 font-mono text-xs">${iz.tglMulai}</td><td class="py-3 px-4 font-mono text-xs">${iz.tglSelesai}</td><td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-100 text-blue-700">${iz.jenis}</span></td><td class="py-3 px-4 text-xs text-slate-700 max-w-xs">${iz.keterangan}</td><td class="py-3 px-4 text-center no-print"><div class="flex items-center justify-center gap-1.5"><button onclick="openIzinModal(${iz.id})" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteIzin(${iz.id})" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg" title="Hapus"><i class="fa-solid fa-trash"></i></button></div></td></tr>`).join('');
+                : filtered.map((iz, idx) => `<tr class="hover:bg-slate-50/80"><td class="py-3 px-4 text-center text-slate-500">${idx+1}</td><td class="py-3 px-4 font-semibold">${iz.guru}</td><td class="py-3 px-4 font-mono text-xs">${iz.tglMulai}</td><td class="py-3 px-4 font-mono text-xs">${iz.tglSelesai}</td><td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-100 text-blue-700">${iz.jenis}</span></td><td class="py-3 px-4 text-xs text-slate-700 max-w-xs">${iz.keterangan}</td><td class="py-3 px-4 text-center no-print"><div class="flex items-center justify-center gap-1.5"><button onclick="openIzinModal(${iz.id})" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteIzin(${iz.id})" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg"><i class="fa-solid fa-trash"></i></button></div></td></tr>`).join('');
         }
         function openIzinModal(id = null) {
             const today = new Date().toISOString().split('T')[0];
@@ -2047,14 +1646,8 @@ function doPost(e) {
         function saveIzin(e, id = null) {
             e.preventDefault();
             const obj = { guru: document.getElementById('izGuru').value, tglMulai: document.getElementById('izMulai').value, tglSelesai: document.getElementById('izSelesai').value, jenis: document.getElementById('izJenis').value, keterangan: document.getElementById('izKet').value.trim() };
-            if (id) {
-                const idx = appData.izin.findIndex(x => x.id === id);
-                if (idx !== -1) appData.izin[idx] = { id, ...obj };
-                showToast('Catatan izin diperbarui');
-            } else {
-                appData.izin.push({ id: appData.izin.length ? Math.max(...appData.izin.map(x => x.id)) + 1 : 1, ...obj });
-                showToast('Catatan izin disimpan');
-            }
+            if (id) { const idx = appData.izin.findIndex(x => x.id === id); if (idx !== -1) appData.izin[idx] = { id, ...obj }; showToast('Catatan izin diperbarui'); }
+            else { appData.izin.push({ id: appData.izin.length ? Math.max(...appData.izin.map(x => x.id)) + 1 : 1, ...obj }); showToast('Catatan izin disimpan'); }
             saveData(); renderIzin(); closeModal();
         }
         function deleteIzin(id) { openConfirmModal('Hapus Catatan Izin?', 'Data izin ini akan dihapus.', () => { appData.izin = appData.izin.filter(x => x.id !== id); saveData(); renderIzin(); showToast('Catatan izin dihapus'); }); }
@@ -2064,26 +1657,11 @@ function doPost(e) {
             const tbody = document.getElementById('instrumenTableBody');
             let html = '';
             ADMIN_INSTRUMEN_ITEMS.forEach(item => {
-                if (item.groupTitle) {
-                    html += `<tr class="bg-blue-50/70 font-bold text-navy-900">
-                        <td class="border border-slate-300 py-2 px-2 text-center">${item.group}</td>
-                        <td colspan="7" class="border border-slate-300 py-2 px-3">${item.groupTitle}</td>
-                    </tr>`;
-                }
-                html += `<tr class="hover:bg-slate-50/60">
-                    <td class="border border-slate-300 py-2 px-2"></td>
-                    <td class="border border-slate-300 py-2 px-3 text-slate-800">${item.label}</td>
-                    <td class="border border-slate-300 py-2 px-2 text-center"><input type="radio" name="${item.key}" value="1" onchange="calculateAdminScore()" class="w-4 h-4 accent-red-600 cursor-pointer"></td>
-                    <td class="border border-slate-300 py-2 px-2 text-center"><input type="radio" name="${item.key}" value="2" onchange="calculateAdminScore()" class="w-4 h-4 accent-amber-500 cursor-pointer"></td>
-                    <td class="border border-slate-300 py-2 px-2 text-center"><input type="radio" name="${item.key}" value="3" onchange="calculateAdminScore()" class="w-4 h-4 accent-emerald-600 cursor-pointer"></td>
-                    <td class="border border-slate-300 py-2 px-2 text-center text-slate-600 font-mono text-xs">1 - 3</td>
-                    <td class="border border-slate-300 py-2 px-2 text-center font-bold text-navy-900" id="skor_${item.key}">-</td>
-                    <td class="border border-slate-300 py-1 px-1"><input type="text" id="ket_${item.key}" placeholder="..." class="w-full px-1.5 py-1 text-xs bg-transparent outline-none"></td>
-                </tr>`;
+                if (item.groupTitle) html += `<tr class="bg-blue-50/70 font-bold text-navy-900"><td class="border border-slate-300 py-2 px-2 text-center">${item.group}</td><td colspan="7" class="border border-slate-300 py-2 px-3">${item.groupTitle}</td></tr>`;
+                html += `<tr class="hover:bg-slate-50/60"><td class="border border-slate-300 py-2 px-2"></td><td class="border border-slate-300 py-2 px-3 text-slate-800">${item.label}</td><td class="border border-slate-300 py-2 px-2 text-center"><input type="radio" name="${item.key}" value="1" onchange="calculateAdminScore()" class="w-4 h-4 accent-red-600 cursor-pointer"></td><td class="border border-slate-300 py-2 px-2 text-center"><input type="radio" name="${item.key}" value="2" onchange="calculateAdminScore()" class="w-4 h-4 accent-amber-500 cursor-pointer"></td><td class="border border-slate-300 py-2 px-2 text-center"><input type="radio" name="${item.key}" value="3" onchange="calculateAdminScore()" class="w-4 h-4 accent-emerald-600 cursor-pointer"></td><td class="border border-slate-300 py-2 px-2 text-center text-slate-600 font-mono text-xs">1 - 3</td><td class="border border-slate-300 py-2 px-2 text-center font-bold text-navy-900" id="skor_${item.key}">-</td><td class="border border-slate-300 py-1 px-1"><input type="text" id="ket_${item.key}" placeholder="..." class="w-full px-1.5 py-1 text-xs bg-transparent outline-none"></td></tr>`;
             });
             tbody.innerHTML = html;
         }
-
         function calculateAdminScore() {
             let total = 0;
             ADMIN_INSTRUMEN_ITEMS.forEach(item => {
@@ -2092,55 +1670,36 @@ function doPost(e) {
                 total += val;
                 document.getElementById(`skor_${item.key}`).textContent = val > 0 ? val : '-';
             });
-
             const nilaiAkhir = ((total / 39) * 100);
             const nilaiFormatted = Number.isInteger(nilaiAkhir) ? nilaiAkhir : nilaiAkhir.toFixed(2);
             document.getElementById('admTotalSkor').textContent = `${total} / 39`;
             document.getElementById('admNilaiAkhir').textContent = nilaiFormatted;
-
-            let predikat = 'E (Sangat Kurang)';
-            let pClass = 'bg-red-100 text-red-700';
+            let predikat = 'E (Sangat Kurang)', pClass = 'bg-red-100 text-red-700';
             if (nilaiAkhir >= 91) { predikat = 'A (Amat Baik)'; pClass = 'bg-emerald-100 text-emerald-700'; }
             else if (nilaiAkhir >= 76) { predikat = 'B (Baik)'; pClass = 'bg-blue-100 text-blue-700'; }
             else if (nilaiAkhir >= 60) { predikat = 'C (Cukup)'; pClass = 'bg-amber-100 text-amber-700'; }
             else if (nilaiAkhir >= 31) { predikat = 'D (Kurang)'; pClass = 'bg-orange-100 text-orange-700'; }
-
             const pEl = document.getElementById('admPredikat');
             pEl.textContent = total === 0 ? '-' : predikat;
             pEl.className = `px-3 py-1 rounded-lg text-sm font-bold ${total === 0 ? 'bg-slate-200 text-slate-700' : pClass}`;
             return { total, nilaiAkhir: nilaiFormatted, predikat };
         }
-
         function saveAdminInstrumen() {
             const waliNama = document.getElementById('admWaliNama').value.trim();
-            if (!waliNama) { showToast('Nama Guru wajib dipilih', 'error'); return; }
+            if (!waliNama) return showToast('Nama Guru wajib dipilih', 'error');
             const { total, nilaiAkhir, predikat } = calculateAdminScore();
-            const skor = {}; const ket = {};
+            const skor = {}, ket = {};
             ADMIN_INSTRUMEN_ITEMS.forEach(item => {
                 const c = document.querySelector(`input[name="${item.key}"]:checked`);
                 skor[item.key] = c ? parseInt(c.value, 10) : 0;
                 ket[item.key] = document.getElementById(`ket_${item.key}`).value.trim();
             });
-            const record = {
-                id: editingAdminId || ((appData.supervisiAdmin.length ? Math.max(...appData.supervisiAdmin.map(x => x.id)) : 0) + 1),
-                tanggal: document.getElementById('admTanggal').value,
-                waliNama,
-                catatan: document.getElementById('admCatatan').value.trim(),
-                skor, ket, totalSkor: total, nilaiAkhir, predikat
-            };
+            const record = { id: editingAdminId || ((appData.supervisiAdmin.length ? Math.max(...appData.supervisiAdmin.map(x => x.id)) : 0) + 1), tanggal: document.getElementById('admTanggal').value, waliNama, catatan: document.getElementById('admCatatan').value.trim(), skor, ket, totalSkor: total, nilaiAkhir, predikat };
             if (!appData.supervisiAdmin) appData.supervisiAdmin = [];
-            if (editingAdminId) {
-                const idx = appData.supervisiAdmin.findIndex(x => x.id === editingAdminId);
-                if (idx !== -1) appData.supervisiAdmin[idx] = record;
-                showToast('Hasil supervisi administrasi diperbarui');
-            } else {
-                appData.supervisiAdmin.push(record);
-                showToast('Hasil supervisi administrasi disimpan');
-            }
-            editingAdminId = null;
-            saveData(); renderAdminHistory();
+            if (editingAdminId) { const idx = appData.supervisiAdmin.findIndex(x => x.id === editingAdminId); if (idx !== -1) appData.supervisiAdmin[idx] = record; showToast('Hasil supervisi diperbarui'); }
+            else { appData.supervisiAdmin.push(record); showToast('Hasil supervisi disimpan'); }
+            editingAdminId = null; saveData(); renderAdminHistory();
         }
-
         function resetAdminForm() {
             editingAdminId = null;
             ADMIN_INSTRUMEN_ITEMS.forEach(item => {
@@ -2148,13 +1707,10 @@ function doPost(e) {
                 document.getElementById(`ket_${item.key}`).value = '';
                 document.getElementById(`skor_${item.key}`).textContent = '-';
             });
-            document.getElementById('admCatatan').value = '';
-            calculateAdminScore();
+            document.getElementById('admCatatan').value = ''; calculateAdminScore();
         }
-
         function loadAdminRecord(id) {
-            const rec = (appData.supervisiAdmin || []).find(x => x.id === id);
-            if (!rec) return;
+            const rec = (appData.supervisiAdmin || []).find(x => x.id === id); if (!rec) return;
             editingAdminId = id;
             document.getElementById('admTanggal').value = rec.tanggal || '';
             populateAdminGuruDropdown(rec.waliNama);
@@ -2163,65 +1719,27 @@ function doPost(e) {
                 document.querySelectorAll(`input[name="${item.key}"]`).forEach(r => r.checked = (parseInt(r.value, 10) === rec.skor?.[item.key]));
                 document.getElementById(`ket_${item.key}`).value = rec.ket?.[item.key] || '';
             });
-            calculateAdminScore();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            calculateAdminScore(); window.scrollTo({ top: 0, behavior: 'smooth' });
             showToast(`Memuat data supervisi ${rec.waliNama}`);
         }
-
         function deleteAdminRecord(id) {
-            openConfirmModal('Hapus Riwayat Supervisi?', 'Data hasil supervisi administrasi ini akan dihapus.', () => {
-                appData.supervisiAdmin = (appData.supervisiAdmin || []).filter(x => x.id !== id);
-                saveData(); renderAdminHistory(); showToast('Riwayat supervisi dihapus');
-            });
+            openConfirmModal('Hapus Riwayat Supervisi?', 'Data ini akan dihapus.', () => { appData.supervisiAdmin = (appData.supervisiAdmin || []).filter(x => x.id !== id); saveData(); renderAdminHistory(); showToast('Riwayat supervisi dihapus'); });
         }
-
         function renderAdminHistory() {
             const list = appData.supervisiAdmin || [];
             document.getElementById('admHistoryCount').textContent = `${list.length} Data`;
-            const tbody = document.getElementById('tableAdminHistoryBody');
-            if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">Belum ada hasil supervisi administrasi yang disimpan.</td></tr>`;
-                return;
-            }
-            tbody.innerHTML = list.map((r, idx) => `
-                <tr class="hover:bg-slate-50/80">
-                    <td class="py-3 px-4 text-center text-slate-500">${idx + 1}</td>
-                    <td class="py-3 px-4 font-mono text-xs">${r.tanggal}</td>
-                    <td class="py-3 px-4 font-semibold text-slate-800">${r.waliNama}</td>
-                    <td class="py-3 px-4 text-center font-mono text-xs">${r.totalSkor} / 39</td>
-                    <td class="py-3 px-4 text-center font-bold text-blue-700">${r.nilaiAkhir}</td>
-                    <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">${r.predikat}</span></td>
-                    <td class="py-3 px-4 text-center">
-                        <button onclick="loadAdminRecord(${r.id})" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg" title="Edit / Cetak Ulang"><i class="fa-solid fa-pen-to-square"></i></button>
-                        <button onclick="deleteAdminRecord(${r.id})" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>`).join('');
+            document.getElementById('tableAdminHistoryBody').innerHTML = list.length === 0
+                ? `<tr><td colspan="7" class="py-6 text-center text-slate-400">Belum ada hasil supervisi administrasi yang disimpan.</td></tr>`
+                : list.map((r, idx) => `<tr class="hover:bg-slate-50/80"><td class="py-3 px-4 text-center text-slate-500">${idx+1}</td><td class="py-3 px-4 font-mono text-xs">${r.tanggal}</td><td class="py-3 px-4 font-semibold text-slate-800">${r.waliNama}</td><td class="py-3 px-4 text-center font-mono text-xs">${r.totalSkor} / 39</td><td class="py-3 px-4 text-center font-bold text-blue-700">${r.nilaiAkhir}</td><td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">${r.predikat}</span></td><td class="py-3 px-4 text-center"><button onclick="loadAdminRecord(${r.id})" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteAdminRecord(${r.id})" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('');
         }
 
-        // ==================== 8. AGENDA KEPSEK & GURU (DENGAN TOMBOL EDIT) ====================
+        // ==================== 8. AGENDA KEPSEK & GURU ====================
         function renderAgendaGuru() {
             const tbody = document.getElementById('tableAgendaGuruBody');
-            if (!appData.agendaGuru || appData.agendaGuru.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Belum ada agenda kegiatan Kepala Sekolah & Guru.</td></tr>`;
-                return;
-            }
+            if (!appData.agendaGuru || appData.agendaGuru.length === 0) { tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Belum ada agenda kegiatan Kepala Sekolah & Guru.</td></tr>`; return; }
             tbody.innerHTML = appData.agendaGuru.map((ag, idx) => {
                 const badge = ag.status === 'Selesai' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700';
-                return `<tr class="hover:bg-slate-50/80">
-                    <td class="py-3 px-4 text-center text-slate-500">${idx + 1}</td>
-                    <td class="py-3 px-4"><p class="font-mono text-xs font-semibold text-slate-800">${ag.tanggal}</p><p class="text-[11px] text-slate-500">${ag.waktu}</p></td>
-                    <td class="py-3 px-4 font-semibold text-slate-800">${ag.kegiatan}</td>
-                    <td class="py-3 px-4 text-xs text-slate-700">${ag.pj}</td>
-                    <td class="py-3 px-4 text-xs text-slate-600">${ag.tempat}</td>
-                    <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${badge}">${ag.status}</span><p class="text-[11px] text-slate-500 mt-1">${ag.keterangan || '-'}</p></td>
-                    <td class="py-3 px-4 text-center no-print">
-                        <div class="flex items-center justify-center gap-1.5">
-                            <button onclick="toggleAgendaGuruStatus(${ag.id})" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg" title="${ag.status==='Selesai'?'Tandai Terjadwal':'Tandai Selesai'}"><i class="fa-solid ${ag.status==='Selesai'?'fa-rotate-left':'fa-circle-check'}"></i></button>
-                            <button onclick="openAgendaGuruModal(${ag.id})" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                            <button onclick="deleteAgendaGuru(${ag.id})" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    </td>
-                </tr>`;
+                return `<tr class="hover:bg-slate-50/80"><td class="py-3 px-4 text-center text-slate-500">${idx+1}</td><td class="py-3 px-4"><p class="font-mono text-xs font-semibold text-slate-800">${ag.tanggal}</p><p class="text-[11px] text-slate-500">${ag.waktu}</p></td><td class="py-3 px-4 font-semibold text-slate-800">${ag.kegiatan}</td><td class="py-3 px-4 text-xs text-slate-700">${ag.pj}</td><td class="py-3 px-4 text-xs text-slate-600">${ag.tempat}</td><td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${badge}">${ag.status}</span><p class="text-[11px] text-slate-500 mt-1">${ag.keterangan||'-'}</p></td><td class="py-3 px-4 text-center no-print"><div class="flex items-center justify-center gap-1.5"><button onclick="toggleAgendaGuruStatus(${ag.id})" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg"><i class="fa-solid ${ag.status==='Selesai'?'fa-rotate-left':'fa-circle-check'}"></i></button><button onclick="openAgendaGuruModal(${ag.id})" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteAgendaGuru(${ag.id})" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg"><i class="fa-solid fa-trash"></i></button></div></td></tr>`;
             }).join('');
         }
         function openAgendaGuruModal(id = null) {
@@ -2240,31 +1758,13 @@ function doPost(e) {
         function toggleAgendaGuruStatus(id) { const idx = appData.agendaGuru.findIndex(x => x.id === id); if (idx !== -1) { appData.agendaGuru[idx].status = appData.agendaGuru[idx].status === 'Selesai' ? 'Terjadwal' : 'Selesai'; saveData(); renderAgendaGuru(); showToast(`Status diubah menjadi ${appData.agendaGuru[idx].status}`); } }
         function deleteAgendaGuru(id) { openConfirmModal('Hapus Agenda?', 'Agenda kegiatan ini akan dihapus.', () => { appData.agendaGuru = appData.agendaGuru.filter(x => x.id !== id); saveData(); renderAgendaGuru(); showToast('Agenda dihapus'); }); }
 
-        // ==================== 9. AGENDA SISWA (DENGAN TOMBOL EDIT) ====================
+        // ==================== 9. AGENDA SISWA ====================
         function renderAgendaSiswa() {
             const tbody = document.getElementById('tableAgendaSiswaBody');
-            if (!appData.agendaSiswa || appData.agendaSiswa.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">Belum ada agenda kegiatan siswa.</td></tr>`;
-                return;
-            }
+            if (!appData.agendaSiswa || appData.agendaSiswa.length === 0) { tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">Belum ada agenda kegiatan siswa.</td></tr>`; return; }
             tbody.innerHTML = appData.agendaSiswa.map((as, idx) => {
                 const badge = as.status === 'Selesai' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700';
-                return `<tr class="hover:bg-slate-50/80">
-                    <td class="py-3 px-4 text-center text-slate-500">${idx + 1}</td>
-                    <td class="py-3 px-4"><p class="font-mono text-xs font-semibold text-slate-800">${as.tanggal}</p><p class="text-[11px] text-slate-500">${as.waktu}</p></td>
-                    <td class="py-3 px-4 font-semibold text-slate-800">${as.kegiatan}</td>
-                    <td class="py-3 px-4 text-xs text-slate-700">${as.kelas}</td>
-                    <td class="py-3 px-4 text-xs text-slate-600">${as.tempat}</td>
-                    <td class="py-3 px-4 text-xs text-slate-700">${as.pembina}</td>
-                    <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${badge}">${as.status}</span><p class="text-[11px] text-slate-500 mt-1">${as.keterangan || '-'}</p></td>
-                    <td class="py-3 px-4 text-center no-print">
-                        <div class="flex items-center justify-center gap-1.5">
-                            <button onclick="toggleAgendaSiswaStatus(${as.id})" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg" title="${as.status==='Selesai'?'Tandai Terjadwal':'Tandai Selesai'}"><i class="fa-solid ${as.status==='Selesai'?'fa-rotate-left':'fa-circle-check'}"></i></button>
-                            <button onclick="openAgendaSiswaModal(${as.id})" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                            <button onclick="deleteAgendaSiswa(${as.id})" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg" title="Hapus"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    </td>
-                </tr>`;
+                return `<tr class="hover:bg-slate-50/80"><td class="py-3 px-4 text-center text-slate-500">${idx+1}</td><td class="py-3 px-4"><p class="font-mono text-xs font-semibold text-slate-800">${as.tanggal}</p><p class="text-[11px] text-slate-500">${as.waktu}</p></td><td class="py-3 px-4 font-semibold text-slate-800">${as.kegiatan}</td><td class="py-3 px-4 text-xs text-slate-700">${as.kelas}</td><td class="py-3 px-4 text-xs text-slate-600">${as.tempat}</td><td class="py-3 px-4 text-xs text-slate-700">${as.pembina}</td><td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${badge}">${as.status}</span><p class="text-[11px] text-slate-500 mt-1">${as.keterangan||'-'}</p></td><td class="py-3 px-4 text-center no-print"><div class="flex items-center justify-center gap-1.5"><button onclick="toggleAgendaSiswaStatus(${as.id})" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-lg"><i class="fa-solid ${as.status==='Selesai'?'fa-rotate-left':'fa-circle-check'}"></i></button><button onclick="openAgendaSiswaModal(${as.id})" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteAgendaSiswa(${as.id})" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg"><i class="fa-solid fa-trash"></i></button></div></td></tr>`;
             }).join('');
         }
         function openAgendaSiswaModal(id = null) {
